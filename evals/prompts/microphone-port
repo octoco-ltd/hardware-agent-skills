@@ -1,0 +1,2 @@
+A bottom-port MEMS mic on a lapel board goes quiet when clipped. The PCB bore is 0.80 mm across, the compressed gasket opening 1.00 mm, and their centres may differ by 0.18 mm. The case port lies flush against cloth. Review the path from outside to die and plan a way to isolate assembly loss from clothing.
+A two-mic badge shares one cavity under a splash membrane. One tube is longer. The supplier gives a vent ingress rating, and our team wants to claim the same rating and matched audio after wipe-down. What would you change and how would you qualify the assembled item?

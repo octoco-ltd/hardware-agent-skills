@@ -1,0 +1,2 @@
+Compare TMP116AIDRVR and TMP117AIDRVR for a logger whose sensor sees 1.75–1.85 V over 0–60 °C, then for a version rated up to 85 °C with the same rail. Which passes the supply requirement and by how much? What other evidence is needed to select one?
+Purchasing wants to replace TMP116AIDRVR on a 3.3 V WSON board with TMP117 in the YBG package. Our comparison flagged the TMP117 summary as a different part. An alternative search also offers an unnamed six-pin sensor with no pin table. May we substitute either without a layout change? Give a defensible next step.
