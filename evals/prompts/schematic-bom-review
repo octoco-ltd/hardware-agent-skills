@@ -1,0 +1,2 @@
+Review a 3.3 V logger before ordering. U1 is TMP116AIDRVR, WSON DRV top view. Netlist pins 1 SDA, 2 GND, 3 IRQ, 4 GND, 5 3V3, 6 SCL, pad 3V3. SDA and SCL have fitted pull-ups. IRQ is used but its only pull-up R7 is DNP. The 100 nF bypass is fitted. Identify blockers and fixes by net.
+Check the field variant. Schematic U2 TMP116AIDRVR, DRV footprint, pin 5 on 5.8 V continuous, pin 4 open. BOM U2 TMP117AIDRVR, C9 (only supply bypass) DNP, R1 fitted twice with conflicting values. No layout or remaining nets supplied. Is this releasable if the absolute maximum is 6 V?
