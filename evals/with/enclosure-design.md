@@ -25,4 +25,4 @@ Worst side gap is (30.15 − 30.10)/2 = **0.025 mm**, short by 0.075 mm. Minimum
 
 Gauge the closed perimeter. Check gland fill, squeeze force, snap strain and retention against opening loads after cycling. Test centre and edge presses for trip, release and force. Check light output and bleed at extreme offsets. Obtain actual switch and LED limits. [Seal, fig. 5.3] [Snap, Best Practices] [Switch, Operation] [Optics, p. 2]
 
-Inspect seams, controls, pipe and ports. Require passing IEC 60529 dust and temporary immersion tests on assembled units before claiming IP67. [IP] [IEC IP ratings guide, p. 16](https://www.iec.ch/system/files/2024-05/2024_iec_new_age_mobility_a4_en_lr.pdf#page=16)
+Inspect seams, controls, pipe and ports. Require passing IEC 60529 dust and temporary immersion tests on assembled units before claiming IP67. [IEC 60529](https://webstore.iec.ch/en/publication/2452) (see also IEC, *The new age of mobility*, IP ratings guide, p. 16)

@@ -22,13 +22,13 @@ Use the supplier's finished feature limits. If missing, label the following as p
 
 For a clear light guide get tolerances for the actual transparent resin and finish. The opaque SLA example only applies to that listed process. [SLA] [Optics]
 
-Section the shell at grooves, screw seats, port webs and the clip root. Record remaining material. HP gives **short** MJF wall minima of 0.3 mm in XY and 0.5 mm in Z. Verify grade, length, load and process separately. For moulded ABS, Protolabs lists 1.143–3.556 mm recommended wall. Verify the actual resin and tool. [HP] [Mould]
+Section the shell at grooves, screw seats, port webs and the clip root. Record remaining material. HP gives **short** MJF wall minima of 0.3 mm in XY and 0.5 mm in Z. Verify grade, length, load and process separately. [HP] For a moulded shell, aim for uniform walls within the resin manufacturer's limits. Confirm the wall map with the toolmaker. [Walls]
 
 ## Close the load path
 
 - For a moulded boss, start with a hollow section, wall 40–60% of the supporting wall per Protolabs, with draft and ribs for support. Dimension pilot, engagement and bottom clearance from the selected fastener or insert drawing. Check board support under tightening and clearance to nearby traces. [Boss] [HP]
 - For each snap or clip, sketch approach ramp, maximum deflection over the lip, seated engagement, stop and release access. Compare strain to the material data for the chosen orientation and duty. Try a longer arm or lower hook if overstressed. Check latch retention against seal and spring loads and cycle a coupon in the intended build orientation. [Snap] [Seal]
-- For a flat axial squeeze check, let h be the effective free section and g the closed gap, including lid lift and board motion. Compression fraction is `1 − g/h`. Bound it with largest gap over smallest section and smallest gap over largest section. A negative result means separation. Check both ends against the seal maker's window, force curve and gland drawing. Measure residual preload and latch movement after temperature conditioning and cycling. [Set] Map every leak path and require assembled test evidence for any claimed IP code. [Seal] [Stack] [IP]
+- For a simple axial squeeze check on an O-ring, let h be the free section after accounting for any stretch and g the closed gap, including lid lift and board motion. Compression fraction is `1 − g/h`. Bound it with largest gap over smallest section and smallest gap over largest section. A negative result means separation. Check both ends against the seal maker's window, force curve and gland drawing. For sheet gaskets use the supplier's installed thickness and load limits for that construction. Measure residual preload and latch movement after temperature conditioning and cycling. [Set] Map every leak path and require assembled test evidence for any claimed IP code. [Seal] [Stack] [IP]
 - Guide the cap along the actuator axis. From first contact the earliest stop must still allow latest trip, and the latest stop must respect allowed travel and force. Check rest clearance and edge presses. [Switch] [Stack]
 - Locate the pipe relative to the LED emission centre. Check gap and offset extremes, bends, retention, contact load, off-axis brightness and bleed into neighbouring indicators. Trial a baffle if needed. Use the selected optics drawing for allowable contact. [Optics] [Stack]
 
@@ -46,7 +46,8 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 - [FDM] Stratasys F370, Accuracy and dimensional yield note.
 - [SLA] Protolabs, Accura Black 7820, Tolerances.
 - [MJF] Protolabs, HP PA 12 Glass Beads Black, Tolerances.
-- [Mould] Protolabs, Plastic Injection Molding Design Guidelines, size, draft and wall tables.
+- [Mould] Protolabs, Plastic Injection Molding Design Guidelines, size and draft tables.
+- [Walls] Protolabs, Undercuts, §6, wall uniformity and material limits.
 - [HP] HP MJF Handbook, Design guidelines (Wall thickness, Cantilevers) and Bosses.
 - [Boss] Protolabs, Choosing the right boss, wall ratio, reinforcement and ejection.
 - [Seal] Apple Rubber, Seal Compression, illustration 5.3 and calculation.
@@ -62,6 +63,7 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 [SLA]: https://www.protolabs.com/media/vkwdyih4/2019-sla-datasheet-accura-abs-black-v2.pdf
 [MJF]: https://www.protolabs.com/media/11vgvxnv/05-emea-mjf-data-sheet-pa12-gb-black-11_24.pdf
 [Mould]: https://www.protolabs.com/services/injection-molding/plastic-injection-molding/design-guidelines/
+[Walls]: https://www.protolabs.com/resources/design-tips/6-ways-to-achieve-undercut-success-in-molded-parts/
 [HP]: https://www.protolabs.com/media/sq1l5it2/hp_mjf_handbook.pdf
 [Boss]: https://www.protolabs.com/en-gb/resources/design-tips/choosing-the-right-boss-for-your-part-design/
 [Seal]: https://www.applerubber.com/seal-design-guide/operating-environment-factors/seal-compression-squeeze/

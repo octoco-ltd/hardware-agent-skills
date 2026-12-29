@@ -33,8 +33,8 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 
 - [Release] Protolabs, Undercuts, sections on parting lines, side actions and secondary operations.
 - [Boss] Protolabs, Choosing the right boss, wall ratio, reinforcement and ejection.
-- [Mould] Protolabs, Plastic Injection Molding Design Guidelines, size, draft and wall tables.
-- [HP] HP MJF Handbook, Design guidelines (Wall thickness, Cantilevers) Bosses and Design for cleaning.
+- [Mould] Protolabs, Plastic Injection Molding Design Guidelines, size and draft tables.
+- [HP] HP MJF Handbook, Design guidelines (Wall thickness, Cantilevers), Bosses and Design for cleaning.
 - [Snap] Formlabs, Snap-fit joints, material selection, best practices and case design steps.
 - [DFA] D. Whitney, MIT 2.875, Design for Assembly, assembly sequence and manual assembly guidance.
 - [Access] MIT 2.009, Design for assembly, access, insertion and mistake prevention.

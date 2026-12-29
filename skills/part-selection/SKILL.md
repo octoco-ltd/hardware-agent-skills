@@ -11,8 +11,8 @@ Define the job, new design or substitution, and the limits at the part pins. Sep
 
 1. Resolve manufacturer, complete order code, package drawing and temperature grade against the ordering addendum. Match the returned document to the requested device. If it covers a family, identify the exact variant column and footnotes. Discard a summary for another component. [Guide] [TMP117]
 2. For each candidate make a row per requirement. Record **parameter, design range, guaranteed limit, unit, applicable conditions, source page/table, margin, status**. Keep minimum, typical and maximum separate. Use operating conditions for use and absolute maxima for stress checks. A typical curve alone cannot close a guaranteed limit. Follow the manufacturer’s own definitions. [Guide]
-3. Split the range wherever a condition changes. Lower margin is design minimum minus required minimum. Upper margin is allowed maximum minus design maximum. Compute both at each applicable corner. Negative margin fails, missing evidence stays open, zero leaves no allowance for unmodelled variation. Example of why to split the table — compare the temperature-qualified supply rows of [TMP117] §6.3 with [TMP116] §6.3.
-4. For digital connections compare each driver's guaranteed low and high output at the intended current to the receiver's input thresholds at its own supply. Check timing, loading and required support parts. For other functions use the relevant test circuit and application curves, marking estimates. [Guide]
+3. Split the range wherever a condition changes. Lower margin is design minimum minus required minimum. Upper margin is allowed maximum minus design maximum. Compute both at each applicable corner. Negative margin fails, missing evidence stays open, zero leaves no allowance for unmodelled variation. For example, apply the temperature-qualified rows in [TMP117] §6.3 even though §9 gives a broader summary. Compare with [TMP116] §6.3. Escalate unresolved contradictions.
+4. For digital connections compare each driver's guaranteed low and high output at the intended current to the receiver's input thresholds at its own supply. For open-drain I²C, bound the pull-up resistance using the sink limit and rise time at the bus capacitance. [Pull] Check the high level at the minimum pull-up supply after the voltage drop from worst-case bus leakage. [Guide] §4.6.12. Check timing, loading and required support parts. For other functions use the relevant test circuit and application curves, marking estimates. [Guide]
 
 ## Qualify a replacement
 
@@ -27,9 +27,11 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 ## Sources
 
 - [Guide] TI SZZA036C, §§3–5 and 7–9, reading logic specifications, test conditions and compatibility.
-- [TMP116] TI SBOS740A, pp. 3–5, 32 and 36–37, package option addendum.
-- [TMP117] TI SNOSD82D, pp. 4–6 and package option addendum.
+- [TMP116] TI SBOS740A, pp. 3–5, §§7–10, package option addendum.
+- [TMP117] TI SNOSD82D, pp. 4–6, §§7, 9–10 and package option addendum.
+- [Pull] TI SLVA689A, §2, pull-up resistance bounds.
 
 [Guide]: https://www.ti.com/lit/an/szza036c/szza036c.pdf
 [TMP116]: https://www.ti.com/lit/ds/symlink/tmp116.pdf
 [TMP117]: https://www.ti.com/lit/ds/symlink/tmp117.pdf
+[Pull]: https://www.ti.com/lit/an/slva689/slva689.pdf

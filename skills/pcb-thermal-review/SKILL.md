@@ -12,15 +12,15 @@ State the question first. A semiconductor junction limit and an air measurement 
 1. Obtain dissipated watts **in the device** for each load case. If using electrical input less delivered output, define the measurement boundary and exclude losses outside the package. Mark unknown losses and repeat with plausible bounds. [Package]
 2. For a steady reference-board comparison compute `Tj = Ta + P × θJA`. Include the test board and airflow beside the result. The parameter depends on board and environment. Do not use a different board's value as a product guarantee or a short-pulse model. [Package] §1.
 3. With a representative measured top-centre temperature and applicable characterization parameter, estimate `Tj ≈ Ttop + P × ΨJT`. Use total device dissipation. ΨJT is a characterization parameter, sensitive to airflow and board construction. Check probe placement and heat lost through the probe. Exclude this shortcut for a heat-sunk case. [Package] §§3–3.2.
-4. Compare each estimate to the stated design limit with units and uncertainty. Investigate disagreements through power, sensor attachment and boundary conditions. Avoid averaging different models. Require applicable transient data for pulsed limits.
+4. Compare each estimate to the stated design limit with units and uncertainty. Investigate disagreements through power, sensor attachment and boundary conditions. Avoid averaging different models. Require applicable transient data for pulsed limits. [Package] §§1, 3.
 
 ## Diagnose air sensor bias
 
 Log the reference and device temperatures together after settling. Report signed error (device less reference) for each state. For an allowed symmetric error e, a constant subtraction c works for an observed error b only if `b − e ≤ c ≤ b + e`. Intersect those intervals across states before proposing calibration. This follows directly from the requested error bound.
 
-Use a load step to separate self-heating or board influence from a constant offset. Compare a baseline against distance, copper isolation and slot changes one at a time. Keep enclosure, orientation, sampling, ambient and dissipation controlled. Log settling as well as final error. Inspect remaining thermal paths through traces. Check mechanical support and electrical routing before committing a cut. [Air]
+Use a load step to separate self-heating or board influence from a constant offset. For example, measure local air and repeat the converter load with an external dummy load in place of an active radio. Compare a baseline against distance, copper isolation and slot changes one at a time. Consider a cut between the sensor island and the heat source. Preserve package support. [Air] §4. Keep enclosure, orientation, sampling, ambient and dissipation controlled. Log settling as well as final error. Inspect remaining thermal paths through traces. Check mechanical support and electrical routing before committing a cut. [Air]
 
-Return a table of inputs, prediction versus measurement, residual margin and next discriminating test. For simulation, document simplified geometry and boundary conditions, check heat balance at steady state and repeat with a finer mesh. Treat unvalidated absolute temperatures as hypotheses. [Mesh]
+Return a table of inputs, prediction versus measurement, residual margin and next discriminating test. For simulation, document simplified geometry and boundary conditions, check heat balance at steady state and solve on progressively finer meshes. Report whether the temperature of interest stabilises within a stated tolerance. [Mesh] Treat unvalidated absolute temperatures as hypotheses.
 
 ## Part evidence
 
