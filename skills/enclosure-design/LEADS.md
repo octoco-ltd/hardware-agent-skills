@@ -42,3 +42,28 @@ For a tip dimension use `"drawing_end": "plug_tip"` and include `"body_projectio
 Exit 0 means length and endpoints agree. Exit 1 indicates disagreement, 2 means invalid input. Positive excess means the model consumed more wire than the drawing supplies. Try subtracting a housing from an entry dimension and translating a path without moving the datums. Both must be rejected.
 
 Next sweep insulated diameters, bends, plug, seating tool and nearby moving parts through insertion, closure and extraction. Check individual wire tolerances in combination unless the supplier guarantees correlation. Verify bend limits, polarity, retention and strain relief on real parts. A passing length check cannot prove any of these.
+
+## Check mixed wire lengths
+
+Two wires cut independently can arrive in the same bag at opposite tolerance limits. Export each wire's relaxed paths in one assembly frame. Include intermediate lengths where a loop can move sideways. Compare every path on one wire with every path on each other wire. This covers every pairwise contact for the supplied shapes as long as a wire's shape is independent of the others. A shared clamp, packing or tension can change the shapes. Check those assemblies separately.
+
+Run the [example](examples/harness.json) in a Python 3.12 environment from this skill folder.
+
+```sh
+python3 -m venv .fit
+.fit/bin/python -m pip install -r scripts/requirements.txt
+.fit/bin/python scripts/check_harness.py examples/harness.json
+```
+
+The example uses two imaginary wires with fixed ends. Both straight and both arched arrangements pass. With only the lower wire arched the centrelines meet at (4, 0, 4) mm. The command should exit 1 and flag lower long versus upper short at sample indices [4, 4]. These deliberately sharp paths test the arithmetic. Do a separate bend check on real leads.
+
+Use a separate input for each assembly revision and pose. Keep the same XYZ `routes` format as the length check above, with any number of named cases per lead. Include the endpoints. Supply each maximum insulated `diameter_mm` from the drawing and the required jacket-to-jacket `clearance_mm` from the design. Use an explicit zero where only contact must be excluded.
+
+- For polylines the script uses the longest segment on each route as its sample spacing. For curved centrelines set `step_mm` on each lead to an upper bound on **arc length** between consecutive samples across its routes. For example, multiply a proven speed bound by the largest parameter step. Chord length alone can miss a bow.
+- Set optional `motion_mm` on each lead to a bound on centreline displacement for that wire, in any direction. Include fixture play and any proven allowance between sampled lengths or poses. It defaults to zero. Repeat for insertion, closure, removal and service with independent motion bounds, or sweep those movements in CAD when the bounds are unknown.
+
+Every point along a sampled interval lies within half the interval length of a sample. By the triangle inequality, deduct half of **each** wire's spacing from the closest sample distance. Also deduct both radii, both displacement bounds and the required clearance. A positive remainder passes this screen. A nonpositive result needs review. Refine the sampling if spacing dominates the result.
+
+The report gives the two case names, zero-based sample indices, distance and remaining margin in mm. For dense families use `--worst-only`. The search still covers all combinations, using each wire's largest step across its routes. It reports the closest sample pair per wire pair and can be more conservative. Exit 0 means all reported margins are positive, 1 requests review and 2 indicates invalid input.
+
+Verify that the exported cases cover the specified lengths. This test cannot establish continuous coverage of unsampled lengths or motion without justified displacement bounds. Check self-contact, obstacles, strain relief and bend radius separately. Dry-fit the worst combinations in the intended assembly order.

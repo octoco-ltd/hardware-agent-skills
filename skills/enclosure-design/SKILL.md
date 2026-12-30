@@ -11,7 +11,7 @@ Classify each gap by its purpose. Preserve required insulation, full engagement 
 
 ## Register the full assembly before release
 
-For a purchased lead, [trace both dimension arrows and check routed length](LEADS.md) before accepting the cable model. Sweep insertion and closure with the plug and tool in place.
+For a purchased lead, [trace both dimension arrows and check routed length](LEADS.md) before accepting the cable model. [Check mixed wire lengths](LEADS.md#check-mixed-wire-lengths) and keep the worst pair and remaining margin. Sweep insertion and closure with the plug and tool in place.
 
 Check [package and probe access](ACCESS.md) for every moved part and test point, including land-only footprints.
 
