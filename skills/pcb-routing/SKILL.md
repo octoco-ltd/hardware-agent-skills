@@ -39,11 +39,11 @@ For a custom search, enforce every hard exclusion at real trace width, via annul
 
 Compare at least two plausible settings or orders against a manual or locked critical path. Keep the design, process and time budget comparable. Record solver version, input hashes, cost weights, seed, order, grid, locks, iterations and termination reason. Where the stack and product constraints permit, try two layers first and four after placement retries. Explain any escalation using the same electrical criteria. Separate solver exhaustion from evidence of infeasibility.
 
-Before the search, record the expected pins and track limits independently of the solver. [Compare saved routes to the plan](ROUTES.md). A zero conflict count on an empty or partial target list gives no coverage.
+Before the search, record the expected pins and track limits independently of the solver. [Compare saved routes to the plan](ROUTES.md). A zero conflict count on an empty or partial target list gives no coverage. Some custom solvers build the next pass from successful routes and silently drop failed nets. Carry every failed or skipped target forward until it is independently resolved. Reconcile all expected endpoints and run native DRC with schematic parity on the saved result.
 
 ## 5. Recheck the saved board
 
-[Compare saved zone contours with every copper plot](ZONES.md). Run DRC both before and after a refill, then verify the exact saved revision used for export.
+On two-layer layouts, [locate gaps in the opposite reference zone](PLANES.md). Separate travel at the signal’s own through connections from other uncovered spans. Review each in its electrical context. [TI] [Compare saved zone contours with every copper plot](ZONES.md). Run DRC both before and after a refill, then verify the exact saved revision used for export.
 
 [Inspect ignored DRC rules and exclusions](DRC.md) before accepting a clean report. Repeat the board checks on a private copy with exclusions cleared and ignored rules visible.
 

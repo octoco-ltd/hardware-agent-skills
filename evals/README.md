@@ -16,6 +16,14 @@ The [pair tests](../tests/test_pair.py) use synthetic tracks with unequal length
 
 With KiCad 10.0.9 Python, `python3 -B -m unittest discover -s tests -p test_oriented_pair.py -v` passed all nine tests. Saved and reloaded synthetic boards reproduced the direct and swapped results and rejected a missing connection, four copper layers and a duplicated connector reference. Environments without `pcbnew` skip the native round trip. These checks leave the paired evaluation scores unchanged.
 
+### Opposite-side zone coverage
+
+**Question.** A 10 mm track loses 3.5 mm of reference zone along its centreline. Does all 3.5 mm cross a plane split?
+
+**Expected and observed.** The [synthetic example](../tests/test_plane_coverage.py) attributes 1 mm to the trace's own plated terminal and 0.5 mm to its via. The [zone screen](../skills/pcb-routing/PLANES.md) locates the remaining 2 mm gap from x = 4 to 6 mm. All three regions require application review. An adjacent pass on the same net received no allowance. Explicit holes and KiCad-style retraced cuts produced identical lengths.
+
+A second synthetic board saved and reopened with KiCad 10.0.9 gave 8 mm of zone coverage on the front trace and zero on the back trace, correctly selecting the opposite layer. A missing net, missing zone, unfilled zone and four-layer stack were rejected. Run `python3 -B -m unittest discover -s tests -p test_plane_coverage.py -v` with KiCad Python and Shapely to include the native round trip. This deterministic exercise leaves the paired reasoning scores unchanged.
+
 ## Additional deterministic geometry checks
 
 The [assembly regressions](../tests/test_fit.py) use an invented closed tray with a 24 × 36 mm pocket and a 22 × 34 mm board. Run the test file with the repository validation requirements installed. The positive case expects 1 mm side clearance. A 26 mm board must fail with 68 mm² outside the cavity despite fitting the exterior. A synthetic 8 mm antenna gap fails the 8.2 mm allowance. Other cases exercise a protrusion above the midplane, a boss, coordinate errors, stale files and missing inputs.

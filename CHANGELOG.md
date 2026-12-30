@@ -4,6 +4,8 @@
 
 ### Added
 
+- A two-layer zone coverage check that distinguishes openings at a route’s own plated terminals and vias from other gaps. Added custom router retry and endpoint checks to the routing guidance.
+
 - Application-specific trade-off guidance and a review script to distinguish requirements, risk-limited trials and justified preferences.
 
 - A two-layer KiCad check for each plug orientation, including through-via travel, duplicate-pad links, unused branches and unequal active via counts.
