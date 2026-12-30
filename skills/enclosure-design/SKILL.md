@@ -11,6 +11,8 @@ Start with a section through the tightest interface. Record units, board revisio
 
 For a purchased lead, [trace both dimension arrows and check routed length](LEADS.md) before accepting the cable model. Sweep insertion and closure with the plug and tool in place.
 
+Check [package and probe access](ACCESS.md) for every moved part and test point, including land-only footprints.
+
 Run the [KiCad and STL clearance check](FIT.md) before routing and again on the final outputs. Bind actual source hashes to one assembly revision and one coordinate system. Test interior contours, corner radii, ribs, populated faces and mating features against operating limits including locator play. Run one intentionally wrong revision or shifted board as a negative control. If a shell, placement, harness or supplier drawing changes, invalidate its downstream checks. Keep board-only DRC, dimensional fit, assembly and first-article results separate.
 
 For a radio, translate each manufacturer keep-out into the installed orientation. Include conductive parts outside the PCB in every use position. Cite the exact module and manual. The numerical limits in the example are synthetic. For example, u-blox separates nearby large metal from its on-board copper and ground rules for one module family. Review both and measure the enclosed radio in use. [Module]
