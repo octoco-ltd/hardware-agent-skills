@@ -13,7 +13,7 @@ Use these [Agent Skills](https://agentskills.io/specification) to review a board
 | [Schematic and BOM review](skills/schematic-bom-review/SKILL.md) | Schematic, netlist, fitted parts and board revision | Pin, net and population findings with fixes and retests |
 | [Power budget](skills/power-budget/SKILL.md) | Current profile, conversion losses and cell limits | Required capacity, runtime and a separate pulse check |
 | [Microphone port](skills/microphone-port/SKILL.md) | Port section, package, vent and use position | Clipping and leakage checks, staged response tests |
-| [PCB routing](skills/pcb-routing/SKILL.md) | Fitted layout, interface requirements, manufacturing stack and copper | Placement, KiCad net classes, manual or automated routing, checks for unpaired tracks, local supply detours and return breaks |
+| [PCB routing](skills/pcb-routing/SKILL.md) | Fitted layout, interface requirements, manufacturing stack and copper | Placement, KiCad net classes, manual or automated routing, checks for unpaired tracks, local supply detours, return breaks and suppressed DRC findings |
 | [PCB thermal review](skills/pcb-thermal-review/SKILL.md) | Dissipation, board construction and temperatures | Junction margin or sensor bias and a measurement plan |
 
 See the [KiCad and housing check](skills/enclosure-design/FIT.md) for an offline outline, port and antenna regression with a revision manifest. Its geometry dependencies install separately from the other skills.

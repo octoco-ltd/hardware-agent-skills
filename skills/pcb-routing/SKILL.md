@@ -39,6 +39,8 @@ Compare at least two plausible settings or orders against a manual or locked cri
 
 ## 5. Recheck the saved board
 
+[Inspect ignored DRC rules and exclusions](DRC.md) before accepting a clean report. Repeat the board checks on a private copy with exclusions cleared and ignored rules visible.
+
 Run ERC, DRC with zone refill and schematic parity in the installed KiCad version. Count opens, rule exceptions, unrecognized nets and missing source-backed limits. Compare every candidate on the same endpoints. Compare both legs of each local supply with the [same-face copper check](LOCAL.md). Identify the exact power and return pins and the capacitor value. Check the switching node, energy storage and output sense paths separately. Repeat with all loads connected and investigate any longer remote feed. Use the [pair screen](PAIR.md) on the actual saved board, then inspect the longest discontinuities, via transitions, adjacent reference fills, ground continuity, switch loop and analogue isolation. Check the finished assembly including its connectors, cable and dock. Verify impedance and timing against the shop stack and interface specification. Plan receiver, emissions, rail and noise measurements.
 
 Reject violations of hard requirements first. Compare surviving candidates by margins, fabrication cost, routing area, via count and repair effort. Report what changed, what got worse and why. Preserve negative controls, the chosen board and a short reproducible comparison. Never claim global optimality from a successful run.
