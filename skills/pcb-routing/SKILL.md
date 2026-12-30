@@ -39,7 +39,7 @@ Compare at least two plausible settings or orders against a manual or locked cri
 
 ## 5. Recheck the saved board
 
-Run ERC, DRC with zone refill and schematic parity in the installed KiCad version. Count opens, rule exceptions, unrecognized nets and missing source-backed limits. Compare every candidate on the same endpoints. Use the [pair screen](PAIR.md) on the actual saved board, then inspect the longest discontinuities, via transitions, adjacent reference fills, ground continuity, switch loop and analogue isolation. Check the finished assembly including its connectors, cable and dock. Verify impedance and timing against the shop stack and interface specification. Plan receiver, emissions, rail and noise measurements.
+Run ERC, DRC with zone refill and schematic parity in the installed KiCad version. Count opens, rule exceptions, unrecognized nets and missing source-backed limits. Compare every candidate on the same endpoints. Compare both legs of each local supply with the [same-face copper check](LOCAL.md). Identify the exact power and return pins and the capacitor value. Check the switching node, energy storage and output sense paths separately. Repeat with all loads connected and investigate any longer remote feed. Use the [pair screen](PAIR.md) on the actual saved board, then inspect the longest discontinuities, via transitions, adjacent reference fills, ground continuity, switch loop and analogue isolation. Check the finished assembly including its connectors, cable and dock. Verify impedance and timing against the shop stack and interface specification. Plan receiver, emissions, rail and noise measurements.
 
 Reject violations of hard requirements first. Compare surviving candidates by margins, fabrication cost, routing area, via count and repair effort. Report what changed, what got worse and why. Preserve negative controls, the chosen board and a short reproducible comparison. Never claim global optimality from a successful run.
 
@@ -48,11 +48,11 @@ Reject violations of hard requirements first. Compare surviving candidates by ma
 - [KiCad] PCB Editor 10.0, Board Setup, tuning profiles, routing differential pairs, rule areas and custom rules, especially the constraint table for gap and uncoupled length.
 - [TI] SPRAAR7J, high-speed layout guidance §§2.3–2.4 and 3, pp. 6–12 including §3.9 on matching via counts. Use the device-specific specification and stack for numerical limits.
 - [ADI] MT-031, especially p. 16, converter and clock placement and partitioning.
-- [Router] McMurchie and Ebeling, PathFinder, 1995, pp. 2–3. Negotiated FPGA resource sharing.
-- [Pairs] On the Escape Routing of Differential Pairs, ICCAD 2010, abstract. Pair constraints during escape routing.
+- [Router] McMurchie and Ebeling, PathFinder, FPGA 1995, pp. 111–117, DOI 10.1145/201310.201328 (publisher metadata). Negotiated FPGA resource sharing.
+- [Pairs] Yan, Wu, Ma and Wong, On the Escape Routing of Differential Pairs, ICCAD 2010, pp. 614–620, DOI 10.1109/ICCAD.2010.5654214 (publisher metadata). Pair constraints during escape routing.
 
 [KiCad]: https://docs.kicad.org/10.0/en/pcbnew/pcbnew.pdf
 [TI]: https://www.ti.com/lit/an/spraar7j/spraar7j.pdf
 [ADI]: https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf
-[Router]: https://doi.org/10.1145/201310.201328
-[Pairs]: https://experts.illinois.edu/en/publications/on-the-escape-routing-of-differential-pairs/
+[Router]: https://api.crossref.org/works/10.1145/201310.201328
+[Pairs]: https://api.crossref.org/works/10.1109/ICCAD.2010.5654214
