@@ -24,6 +24,10 @@ With KiCad 10.0.9 Python, `python3 -B -m unittest discover -s tests -p test_orie
 
 A second synthetic board saved and reopened with KiCad 10.0.9 gave 8 mm of zone coverage on the front trace and zero on the back trace, correctly selecting the opposite layer. A missing net, missing zone, unfilled zone and four-layer stack were rejected. Run `python3 -B -m unittest discover -s tests -p test_plane_coverage.py -v` with KiCad Python and Shapely to include the native round trip. This deterministic exercise leaves the paired reasoning scores unchanged.
 
+## Assembly population regression
+
+Can two matching CSVs omit the same component? The [synthetic test](../tests/test_population.py) replaces D38 with hand-fitted J91 in both lists. The [check](../skills/schematic-bom-review/SKILL.md#check-machine-population) correctly reported D38 missing from both and J91 extra, despite equal counts. The complete grouped BOM and individual picks passed. Independent KiCad 10 checks also covered simultaneous omission, hand and DNP exclusions, named variants, bad quantities and duplicate inputs. These deterministic cases leave the paired scores unchanged.
+
 ## Additional deterministic geometry checks
 
 The [assembly regressions](../tests/test_fit.py) use an invented closed tray with a 24 × 36 mm pocket and a 22 × 34 mm board. Run the test file with the repository validation requirements installed. The positive case expects 1 mm side clearance. A 26 mm board must fail with 68 mm² outside the cavity despite fitting the exterior. A synthetic 8 mm antenna gap fails the 8.2 mm allowance. Other cases exercise a protrusion above the midplane, a boss, coordinate errors, stale files and missing inputs.
