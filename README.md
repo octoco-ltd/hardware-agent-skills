@@ -17,6 +17,8 @@ Use these [Agent Skills](https://agentskills.io/specification) to review a board
 
 See the [KiCad and housing check](skills/enclosure-design/FIT.md) for an offline outline, port and antenna regression with a revision manifest. Its geometry dependencies install separately from the other skills.
 
+Use the [stack comparison](skills/schematic-bom-review/LAYERS.md) to test whether fewer layers could meet the same product requirements.
+
 ## Install
 
 From a local clone of this repository, choose the directory for your agent. These shell examples install one skill for your account. Check for an existing copy before updating.
