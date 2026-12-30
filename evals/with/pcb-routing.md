@@ -1,0 +1,7 @@
+## 1
+
+Hold release. The 0.6 mm planar difference passes the 0.8 mm limit, but P and N run outside the corridor for 20.0 and 19.4 mm respectively. Each exceeds 4 mm. Neither the 0.25 mm default nor the 0.10 mm fabrication minimum establishes impedance. In KiCad 10 Board Setup, enter the approved stack and verify pair recognition and USB class assignments on both sides of series components (e.g. USB_P/USB_N). Set 0.16 mm width and 0.14 mm edge gap. Use custom rules for width, diff_pair_gap, diff_pair_uncoupled and skew separately from clearance. Confirm DRC flags deliberate violations on copies. Reroute together, refill and rerun DRC. Screen saved copper per section with check_pair.py. Verify returns, via transitions, impedance and end-to-end timing.
+
+## 2
+
+Neither trial is ready. Extra search effort cannot fix placement. Check connector access, move the bypass capacitor beside the IC’s supply pin with a short return and shrink the switching loop per the regulator’s reference layout. Separate the ADC input from switching copper. Route the clock over an uninterrupted reference and inspect return vias at transitions. Manually route and lock critical paths first. Retry two layers with revised placement and two routing orders under equal budgets. Confirm the shop stack before comparing four layers against the same limits. Refill and reopen each board. Check schematic parity, ERC, DRC, opens and actual return paths. Verify clock timing, rail ripple and ADC noise under load before comparing via counts and cost.
