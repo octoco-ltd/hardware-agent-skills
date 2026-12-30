@@ -2,6 +2,12 @@
 
 On 29 December 2026, independent reviewers checked two tasks per skill. **All 16 baseline answers and all 16 answers with the skills passed the core tasks.** The paired answers show differences in source use, reasoning and proposed tests. The tie provides no evidence of a higher pass rate.
 
+## PCB routing follow-up, 30 December 2026
+
+Two additional [prompts](prompts/pcb-routing) tested the [routing skill](../skills/pcb-routing/SKILL.md). Two independent runs produced [baseline](baseline/pcb-routing.md) and [assisted answers](with/pcb-routing.md). A separate reviewer scored both 2/2 against the [expected outcomes](expected/pcb-routing.md) and checked the KiCad, TI and Analog Devices guidance. Both runs held release and correctly distinguished skew from uncoupled length. The assisted response included deliberate rule failures and an explicit-name copper check. The reviewer suggested specifying hard minimum and maximum settings and the scope of multi-pair skew rules. The skill now includes both. No pass-rate improvement follows from these examples.
+
+The [pair tests](../tests/test_pair.py) use synthetic tracks with unequal lengths, reversed directions, diagonal segments, partial overlaps, layer changes and invalid inputs. A supplied production stack and physical validation remain necessary for release.
+
 ## Additional deterministic geometry checks
 
 The [assembly regressions](../tests/test_fit.py) use an invented closed tray with a 24 × 36 mm pocket and a 22 × 34 mm board. Run the test file with the repository validation requirements installed. The positive case expects 1 mm side clearance. A 26 mm board must fail with 68 mm² outside the cavity despite fitting the exterior. A synthetic 8 mm antenna gap fails the 8.2 mm allowance. Other cases exercise a protrusion above the midplane, a boss, coordinate errors, stale files and missing inputs.

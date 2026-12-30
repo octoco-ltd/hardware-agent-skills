@@ -4,6 +4,8 @@
 
 ### Added
 
+- A PCB routing skill for KiCad setup, manual and automated routing comparisons, and an explicit-name differential pair geometry screen.
+
 - A same-side access screen for package moves and test points with missing courtyards.
 
 - A cable length and endpoint check with separate handling for wire-entry and plug-tip dimensions.
