@@ -2,6 +2,8 @@
 
 A filtered search can finish with zero open paths because its target list was empty. Save an independent routing plan **before** running the solver. Identify both sides of series parts from schematic pin numbers and confirm the package view using [SheetsData](https://sheetsdata.com) and the manufacturer drawing. Select the shop stack and allowed copper geometry separately. Write all pins of each selected net, even if only one branch is critical.
 
+For every custom routing pass, record the original targets, successful nets, skipped or failed nets and queue for the next pass. A router that reconstructs the queue only from its successful tracks can lose the very nets it needs to retry. Test a deliberately blocked path and then remove the obstruction. Confirm the original target survives, appears in the retry and reaches every endpoint. Check the original plan on the saved result with native DRC and schematic parity.
+
 This synthetic example allows front tracks only, at least 0.20 mm wide and no vias on a two-pin net. Choose actual limits from the design. Run the same plan against each candidate.
 
 ~~~json
