@@ -4,12 +4,13 @@ import argparse
 import hashlib
 import json
 import math
+from decimal import Decimal
 from pathlib import Path
 
 import manifold3d as md
 import numpy as np
 import trimesh
-from shapely import Point, Polygon
+from shapely import Point, Polygon, box as rectangle
 from shapely.ops import unary_union
 
 
@@ -74,7 +75,76 @@ def footprint(data, anchor, xy):
     return xy([x, y])
 
 
-def checks(data, spec, tray):
+def depth_check(item, origin, bottom, height, excursion, tray, outline):
+    """Compare the registered dry guard with both the drawing and the placed model."""
+    for field in ("mpn", "drawing", "mount_basis"):
+        if not isinstance(item[field], str) or not item[field].strip():
+            raise ValueError("Missing " + field + " for " + item["ref"])
+    x, y = origin
+    left, low, right, high = map(number, item["xy_box"])
+    mount = number(item["mount"])
+    if left >= right or low >= high or mount < 0:
+        raise ValueError("Need a placed XY envelope and nonnegative mounting build")
+    area = rectangle(x + left, y + low, x + right, y + high)
+    if not area.intersection(outline).area > 0:
+        raise ValueError("Installed envelope misses board for " + item["ref"])
+    # Compare decimal drawing callouts before conversion to the geometry kernel.
+    maximum = positive(item["height_max"])
+    installed = Decimal(str(maximum)) + Decimal(str(mount))
+    guard = Decimal(str(positive(item["guard_depth"])))
+    model = item["model"]
+    depth = None
+    verified = False
+    if model is not None:
+        depth = positive(model["depth"])
+        verified = (
+            model["verified"] is True
+            and model["mpn"] == item["mpn"]
+            and isinstance(model["source"], str)
+            and bool(model["source"].strip())
+        )
+    reach = positive(max(float(installed), float(guard), depth or 0))
+    if item["side"] == "front":
+        start, stop = bottom + height, bottom + height + excursion + reach
+    elif item["side"] == "back":
+        # In the absence of separate thickness and seat budgets, include all seat travel.
+        start, stop = bottom - reach, bottom + excursion
+    else:
+        raise ValueError("Expected front or back")
+    size = (right - left, high - low, stop - start)
+    box = md.Manifold.cube(size).translate([x + left, y + low, start])
+    overlap = box ^ tray
+    if overlap.status() != md.Error.NoError or box.is_empty():
+        raise ValueError("Invalid installed envelope")
+    # Bound the distance search by the diagonal of both objects' joint bounds.
+    a, b = (np.array(s.bounding_box()).reshape(2, 3) for s in (tray, box))
+    limit = math.dist(np.minimum(a[0], b[0]), np.maximum(a[1], b[1]))
+    gap = 0.0 if not overlap.is_empty() else number(box.min_gap(tray, limit))
+    required = positive(item["clearance"])
+    issues = []
+    if installed > guard:
+        issues.append("guard below installed maximum")
+    if depth is not None and depth > float(guard):
+        issues.append("model exceeds guard")
+    if gap < required:
+        issues.append("tray clearance")
+    if not verified:
+        issues.append("unverified or missing model")
+    return {
+        "check": "installed:" + item["ref"],
+        "pass_check": not issues,
+        "hold": not verified,
+        "issues": issues,
+        "mm": gap,
+        "required_mm": required,
+        "installed_max_mm": float(installed),
+        "guard_margin_mm": float(guard - installed),
+        "model_depth_mm": depth,
+        "tested_z_mm": [start, stop],
+    }
+
+
+def checks(data, spec, tray, installed=()):
     if spec["schema"] != 1 or spec["units"] != "mm":
         raise ValueError("Use schema 1 in mm")
     origin = point(spec["pcb_origin"])
@@ -157,6 +227,25 @@ def checks(data, spec, tray):
                 "max_mm": limit,
             }
         )
+    if installed or "installed" in spec:
+        parts = spec.get("installed")
+        if not isinstance(parts, list) or not parts:
+            raise ValueError("List the installed packages")
+        seen = set()
+        for part in parts:
+            ref = part["ref"]
+            if not isinstance(ref, str) or not ref.strip() or ref in seen:
+                raise ValueError("Need distinct package references")
+            seen.add(ref)
+            part_origin = footprint(data, part, xy)
+            results.append(
+                depth_check(part, part_origin, bottom, height, excursion, tray, shape)
+            )
+        missing = set(installed) - seen
+        if missing:
+            raise ValueError(
+                "Missing installed packages: " + ", ".join(sorted(missing))
+            )
     radio = spec["antenna"]
     if radio is None:
         if (
@@ -198,7 +287,7 @@ def checks(data, spec, tray):
     return results
 
 
-def run(pcb, export, tray, manifest):
+def run(pcb, export, tray, manifest, installed=()):
     data, spec = load_json(export), load_json(manifest)
     hashes = {
         k: digest(p) for k, p in {"pcb": pcb, "export": export, "tray": tray}.items()
@@ -207,13 +296,17 @@ def run(pcb, export, tray, manifest):
         raise ValueError(
             "Stale board, footprint extract or housing. Review revisions and regenerate."
         )
-    rows = checks(data, spec, solid(tray, spec["tray_translation"]))
+    rows = checks(data, spec, solid(tray, spec["tray_translation"]), installed)
+    status = "PASS" if all(c["pass_check"] for c in rows) else "FAIL"
+    if any(c.get("hold") for c in rows):
+        status = "HOLD"
     return {
         "scope": "registered geometry only",
         "sha256": hashes,
         "manifest": digest(manifest),
         "checks": rows,
-        "status": "PASS" if all(c["pass_check"] for c in rows) else "FAIL",
+        "status": status,
+        "installed_refs": [p["ref"] for p in spec.get("installed", [])],
     }
 
 
@@ -221,11 +314,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for name in ("pcb", "export", "tray", "manifest"):
         ap.add_argument(name, type=Path)
+    ap.add_argument(
+        "--installed",
+        action="append",
+        metavar="REF",
+        default=[],
+        help="require a mounted depth check for this reference (repeatable)",
+    )
     args = ap.parse_args()
     try:
         report = run(**vars(args))
         print(json.dumps(report, allow_nan=False, indent=2))
-        return 0 if report["status"] == "PASS" else 1
+        return {"PASS": 0, "FAIL": 1, "HOLD": 2}[report["status"]]
     except (
         KeyError,
         IndexError,

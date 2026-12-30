@@ -6,7 +6,7 @@ Use these [Agent Skills](https://agentskills.io/specification) to review a board
 
 | Skill | What to supply | What to expect |
 | --- | --- | --- |
-| [Enclosure design](skills/enclosure-design/SKILL.md) | Board limits, case section, process and mating drawings | Worst clearances, [mixed wire lengths](skills/enclosure-design/LEADS.md#check-mixed-wire-lengths), wall and snap checks, seal, button and light-pipe margins |
+| [Enclosure design](skills/enclosure-design/SKILL.md) | Board limits, case section, process and mating drawings | Worst clearances, [installed package depths](skills/enclosure-design/FIT.md#check-installed-depth), [mixed wire lengths](skills/enclosure-design/LEADS.md#check-mixed-wire-lengths), wall and snap checks, seal, button and light-pipe margins |
 | [Wearable design](skills/wearable-design/SKILL.md) | Masses, worn envelope and users | Balance and size budgets, clip options and a wear trial |
 | [Enclosure DFM and DFA](skills/enclosure-dfm/SKILL.md) | Tooling constraints and assembly sequence | Release blockers, line checks and a service trial |
 | [Part selection](skills/part-selection/SKILL.md) | Order codes, operating corners and allowed changes | Electrical, mechanical and substitution decisions with margins |
