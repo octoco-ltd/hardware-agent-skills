@@ -7,6 +7,10 @@ description: "Audit an enclosure for manufacture and assembly (DFM and DFA). Use
 
 Ask for revision, annotated sections, BOM and variants, resin and finish, process, factory capability, tooling constraints, service intent and critical surfaces. Mark the assembly datums, cosmetic faces, sealing lands and dimensions that must survive any proposed edit.
 
+## Lock the release inputs
+
+Reconcile the production board and assembly revisions to the tray, face, harness and fixture actually tested. Record their hashes and the transformation between datums. Require evidence of interior outline clearance, population height, antenna proximity where applicable and the entire insertion path. Reopen affected checks when a drawing, process or part changes. Hold a request for production if it only contains a stand-in plate or an earlier routed revision. With enclosure-design installed, run its registered fit check before handing off the assembly.
+
 ## Manufacture
 
 - **Moulded shell.** Draw the pull direction and parting line. Trace each cavity, window and snap through ejection. To keep straight pull, try moving the parting line through a trapped feature or opening the feature to the split. For a closed window, consider machining after moulding. If an as-moulded opening requires a side action, quote that as a tooling change. [Release]
