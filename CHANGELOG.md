@@ -4,6 +4,8 @@
 
 ### Added
 
+- Offline preflight for ignored board rules and DRC exclusions, with an optional private copy for repeat checks.
+
 - A KiCad copper check for short power and return paths between two pads on the same face.
 
 - A PCB routing skill for KiCad setup, manual and automated routing comparisons, and an explicit-name differential pair geometry screen.
