@@ -57,13 +57,19 @@ python3 -m venv .fit
 
 The example uses two imaginary wires with fixed ends. Both straight and both arched arrangements pass. With only the lower wire arched the centrelines meet at (4, 0, 4) mm. The command should exit 1 and flag lower long versus upper short at sample indices [4, 4]. These deliberately sharp paths test the arithmetic. Do a separate bend check on real leads.
 
-Use a separate input for each assembly revision and pose. Keep the same XYZ `routes` format as the length check above, with any number of named cases per lead. Include the endpoints. Supply each maximum insulated `diameter_mm` from the drawing and the required jacket-to-jacket `clearance_mm` from the design. Use an explicit zero where only contact must be excluded.
+Use a separate input for each assembly revision and pose. Keep the same XYZ `routes` format as the length check above, with any number of named cases per lead. Include the endpoints. Supply each maximum insulated `diameter_mm` from the drawing and the jacket-to-jacket target `clearance_mm`. Record whether this is a requirement or a process preference. Set zero to screen for possible contact.
 
 - For polylines the script uses the longest segment on each route as its sample spacing. For curved centrelines set `step_mm` on each lead to an upper bound on **arc length** between consecutive samples across its routes. For example, multiply a proven speed bound by the largest parameter step. Chord length alone can miss a bow.
 - Set optional `motion_mm` on each lead to a bound on centreline displacement for that wire, in any direction. Include fixture play and any proven allowance between sampled lengths or poses. It defaults to zero. Repeat for insertion, closure, removal and service with independent motion bounds, or sweep those movements in CAD when the bounds are unknown.
 
-Every point along a sampled interval lies within half the interval length of a sample. By the triangle inequality, deduct half of **each** wire's spacing from the closest sample distance. Also deduct both radii, both displacement bounds and the required clearance. A positive remainder passes this screen. A nonpositive result needs review. Refine the sampling if spacing dominates the result.
+Each row identifies the two cases and zero-based sample indices. Read three distances in order.
 
-The report gives the two case names, zero-based sample indices, distance and remaining margin in mm. For dense families use `--worst-only`. The search still covers all combinations, using each wire's largest step across its routes. It reports the closest sample pair per wire pair and can be more conservative. Exit 0 means all reported margins are positive, 1 requests review and 2 indicates invalid input.
+1. `sample_gap_mm` subtracts both jacket radii from the closest centreline samples.
+2. `gap_lower_bound_mm` also deducts both motion bounds and half of each wire's sample spacing. Every point lies within half an interval length of a sample, so the triangle inequality bounds the possible loss.
+3. `margin_mm` subtracts the requested `clearance_mm` from that lower bound. A nonpositive margin requests review. For example, two parallel 0.80 mm wires at 0.85 mm centres have a 0.05 mm gap. A 0.10 mm step on each gives a −0.05 mm lower bound even with zero motion. Refine the samples or check exact segments before changing the design.
+
+Static contact between suitable intact jackets can be acceptable if the applicable insulation and harness requirements permit it. Check the worst builds for pinching, rubbing, bend limits and terminal loads through closure, vibration, temperature cycling and service. Keep damage or loss of required isolation open. Record any accepted contact against the wire pair, pose, revision and test evidence.
+
+For dense families use `--worst-only`. The search still covers all combinations, using each wire's largest step across its routes. It reports the closest sample pair per wire pair and can be more conservative. Exit 0 means all reported margins are positive, 1 requests review and 2 indicates invalid input.
 
 Verify that the exported cases cover the specified lengths. This test cannot establish continuous coverage of unsampled lengths or motion without justified displacement bounds. Check self-contact, obstacles, strain relief and bend radius separately. Dry-fit the worst combinations in the intended assembly order.

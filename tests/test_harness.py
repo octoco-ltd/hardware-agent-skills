@@ -70,6 +70,29 @@ class Harness(TestCase):
             self.assertEqual(row["distance_mm"], expected)
             self.assertEqual(row["indices"], [centre, 50])
 
+    def test_parallel_jackets_and_sampling(self):
+        case = example()
+        case["clearance_mm"] = 0.04
+        lower, upper = case["leads"].values()
+        for count, bound in ((10, -0.05), (50, 0.03), (200, 0.045)):
+            for lead, y in ((lower, 0), (upper, 0.85)):
+                lead["diameter_mm"] = 0.8
+                lead["routes"] = {
+                    "fixed": [[i / count, y, 0] for i in range(count + 1)]
+                }
+            (row,) = module.review(case)
+            self.assertAlmostEqual(row["sample_gap_mm"], 0.05)
+            self.assertAlmostEqual(row["gap_lower_bound_mm"], bound)
+            self.assertAlmostEqual(row["margin_mm"], bound - 0.04)
+            self.assertEqual(row["passes"], bound > 0.04)
+
+        upper["motion_mm"] = 0.01
+        (row,) = module.review(case, worst_only=True)
+        self.assertAlmostEqual(row["sample_gap_mm"], 0.05)
+        self.assertAlmostEqual(row["gap_lower_bound_mm"], 0.035)
+        self.assertAlmostEqual(row["margin_mm"], -0.005)
+        self.assertFalse(row["passes"])
+
     def test_crossing_between_samples(self):
         case = example()
         case["leads"]["lower"]["routes"] = {"fixed": [[-1, 0, 0], [1, 0, 0]]}

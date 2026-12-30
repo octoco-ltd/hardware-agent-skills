@@ -108,7 +108,9 @@ def review(data, worst_only=False):
             if not math.isfinite(d):
                 raise ValueError("Distance overflow")
             ia, ib = bisect_right(sa, i) - 1, bisect_right(sb, j) - 1
-            margin = d - math.fsum([da / 2, db / 2, ha / 2, hb / 2, ma, mb, gap])
+            radii = [da / 2, db / 2]
+            allowances = [*radii, ha / 2, hb / 2, ma, mb]
+            margin = d - math.fsum([*allowances, gap])
             rows.append(
                 {
                     "leads": [a, b],
@@ -119,6 +121,9 @@ def review(data, worst_only=False):
                     "step_mm": [ha, hb],
                     "diameter_mm": [da, db],
                     "motion_mm": [ma, mb],
+                    "sample_gap_mm": d - math.fsum(radii),
+                    "gap_lower_bound_mm": d - math.fsum(allowances),
+                    "clearance_mm": gap,
                     "margin_mm": margin,
                     "passes": margin > 0,
                 }
