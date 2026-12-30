@@ -4,6 +4,8 @@
 
 ### Added
 
+- A KiCad copper check for short power and return paths between two pads on the same face.
+
 - A PCB routing skill for KiCad setup, manual and automated routing comparisons, and an explicit-name differential pair geometry screen.
 
 - A same-side access screen for package moves and test points with missing courtyards.
