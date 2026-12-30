@@ -1,6 +1,6 @@
 ---
 name: schematic-bom-review
-description: "Review a schematic, netlist, BOM or PCB layer count before a board build. Use for fitted variant conflicts, pin and pad mistakes, operating limits, supporting components and datasheet checks by reference designator."
+description: "Review a schematic, netlist, BOM or PCB layer count before a board build. Use for missing placements, fitted variant conflicts, pin and pad mistakes, operating limits, supporting components and datasheet checks by reference designator."
 ---
 
 # Decide what blocks the build
@@ -23,6 +23,18 @@ Identify whether the request covers a bare board or an assembled product. Report
 - Group nets into sources, rails, loads and interfaces. Mark where power originates, which loads can coincide, how each rail starts and which nets cross voltage domains. Carry the actual fitted variant into every check. [CAD] [Guide]
 - Make a coverage row for each fitted item and each critical omission. Prioritise power paths, protection and active devices, then their supporting parts. Track unresolved identities and unavailable sheets.
 
+## Check machine population
+
+A missing part can disappear from both the assembly BOM and component placement list (CPL). Check each against the reviewed board before quoting or sending files to the assembler. Use KiCad 10 Python from this skill folder.
+
+```sh
+python3 -B scripts/check_population.py board.kicad_pcb machine.csv placement.csv
+```
+
+- Use the default population of one saved board. Resolve variants first. Compare the reported lists with the fitted schematic and approved exceptions. The script separates DNP, possible hand placements (excluded from positions only) and features excluded from both exports. Review these lists and reconcile manual parts separately. An item excluded from the BOM alone needs a separate placement decision. [Board]
+- Provide two **machine-only** UTF-8 CSVs. Each needs one `Designator`, `Reference` or `Ref` column. A quoted BOM field such as `"R81, R82"` expands to two references. Supply one reference per CPL row. Optional `Quantity` or `Qty` must equal the per-board row count. Expand ranges before checking.
+- **PASS (0)** means the two reference sets each match the expected machine population. **REVIEW (1)** lists discrepancies, including `missing_both`. **HOLD (2)** covers unsupported inputs, visible named variants and repeated references. Save the input hashes. A part absent from the board itself still needs schematic reconciliation. Check order codes, footprint, side, XY, rotation and assembler preview separately.
+
 ## Check each block
 
 1. Use the package drawing's stated view. Map each physical pin and exposed pad to symbol pin, function and net. Check polarity, straps, enables, unused pins, pad connection and connector mating view. Example — [TMP116] §5 gives the bus pins, while §§9–10.1 specify pad treatment. TI recommends leaving the TMP116 pad unsoldered for best accuracy, especially without system calibration. If soldered, ground it or leave it floating.
@@ -38,11 +50,13 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 
 ## Sources
 
+- [Board] KiCad PCB Editor 10.0, footprint attributes and component placement files.
 - [CAD] KiCad Schematic Editor, symbol attributes, bill of materials, netlist export and electrical rules check.
 - [Guide] TI SZZA036C, §§3–5 and 7–9, reading logic specifications, test conditions and compatibility.
 - [TMP116] TI SBOS740A, pp. 3–5, §§7–10, package option addendum.
 - [TMP117] TI SNOSD82D, pp. 4–6, §§7, 9–10 and package option addendum.
 
+[Board]: https://docs.kicad.org/10.0/en/pcbnew/pcbnew.pdf
 [CAD]: https://docs.kicad.org/9.0/en/eeschema/eeschema.html
 [Guide]: https://www.ti.com/lit/an/szza036c/szza036c.pdf
 [TMP116]: https://www.ti.com/lit/ds/symlink/tmp116.pdf

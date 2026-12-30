@@ -4,6 +4,8 @@
 
 ### Added
 
+- An assembly population check that finds references missing from both the machine BOM and placement CSV by reading the KiCad board independently.
+
 - A KiCad check of straight wires joining parallel boards. It checks registered pad centres and net pairs, screens for open plated holes and reports fit margins with optional tilt.
 
 - A registered enclosure check for installed package depth on both PCB faces. It flags undersized guards and local tray obstructions and holds missing or substituted models.

@@ -10,7 +10,7 @@ Use these [Agent Skills](https://agentskills.io/specification) to review a board
 | [Wearable design](skills/wearable-design/SKILL.md) | Masses, worn envelope and users | Balance and size budgets, clip options and a wear trial |
 | [Enclosure DFM and DFA](skills/enclosure-dfm/SKILL.md) | Tooling constraints and assembly sequence | Release blockers, line checks and a service trial |
 | [Part selection](skills/part-selection/SKILL.md) | Order codes, operating corners and allowed changes | Electrical, mechanical and substitution decisions with margins |
-| [Schematic and BOM review](skills/schematic-bom-review/SKILL.md) | Schematic, netlist, fitted parts and board revision | Pin, net and population findings with fixes and retests |
+| [Schematic and BOM review](skills/schematic-bom-review/SKILL.md) | Schematic, netlist, fitted parts and board revision | Pin and net findings, [machine population checks](skills/schematic-bom-review/SKILL.md#check-machine-population), fixes and retests |
 | [Power budget](skills/power-budget/SKILL.md) | Current profile, conversion losses, cell limits and supply paths | Capacity, runtime, pulse checks and per-node voltage and current margins |
 | [Microphone port](skills/microphone-port/SKILL.md) | Port section, package, vent and use position | Clipping and leakage checks, staged response tests |
 | [PCB routing](skills/pcb-routing/SKILL.md) | Fitted layout, interface requirements, manufacturing stack and copper | Placement, KiCad net classes, manual or automated routing, checks for omitted router targets, unpaired tracks, reversible connector paths, local supply detours, opposite-side zone coverage, return breaks, suppressed DRC findings and missing zone plots |
