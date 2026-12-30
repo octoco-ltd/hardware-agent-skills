@@ -37,6 +37,8 @@ For a custom search, enforce every hard exclusion at real trace width, via annul
 
 Compare at least two plausible settings or orders against a manual or locked critical path. Keep the design, process and time budget comparable. Record solver version, input hashes, cost weights, seed, order, grid, locks, iterations and termination reason. Where the stack and product constraints permit, try two layers first and four after placement retries. Explain any escalation using the same electrical criteria. Separate solver exhaustion from evidence of infeasibility.
 
+Before the search, record the expected pins and track limits independently of the solver. [Compare saved routes to the plan](ROUTES.md). A zero conflict count on an empty or partial target list gives no coverage.
+
 ## 5. Recheck the saved board
 
 [Compare saved zone contours with every copper plot](ZONES.md). Run DRC both before and after a refill, then verify the exact saved revision used for export.

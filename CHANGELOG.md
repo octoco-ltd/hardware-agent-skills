@@ -4,6 +4,8 @@
 
 ### Added
 
+- A saved-route check for missing targets, changed pins, forbidden layers, narrow tracks and excess vias. It checks that KiCad actually completed schematic parity.
+
 - Offline comparison of saved KiCad copper zones against per-layer Gerber X2 regions.
 
 - Offline preflight for ignored board rules and DRC exclusions, with an optional private copy for repeat checks.
