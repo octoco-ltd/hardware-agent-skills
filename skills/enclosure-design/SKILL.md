@@ -1,6 +1,6 @@
 ---
 name: enclosure-design
-description: "Design or review a small PCB case from board and part drawings. Use for KiCad PCB-to-housing clearance, antenna keep-outs, port alignment, wall and boss sizing, snap fits, tolerance stacks, sealed lids, buttons and LED light pipes."
+description: "Design or review a small PCB case from board and part drawings. Use for KiCad PCB-to-housing clearance, installed package heights, antenna keep-outs, port alignment, wall and boss sizing, snap fits, tolerance stacks, sealed lids, buttons and LED light pipes."
 ---
 
 # Fit a case around a board
@@ -17,7 +17,7 @@ For a charging coil, check both stack extremes against the selected parts' drawi
 
 For a purchased lead, [trace both dimension arrows and check routed length](LEADS.md) before accepting the cable model. [Check mixed wire lengths](LEADS.md#check-mixed-wire-lengths) and keep the worst pair and remaining margin. Sweep insertion and closure with the plug and tool in place.
 
-Check [package and probe access](ACCESS.md) for every moved part and test point, including land-only footprints.
+Check [package and probe access](ACCESS.md) for every moved part and test point, including land-only footprints. [Check installed depth](FIT.md#check-installed-depth) on both faces when placing a part, changing an order code, replacing a STEP model or moving a case feature. Compare the mounted maximum and model against the space reserved in CAD. A bare-board fit leaves this open. [Stack]
 
 Run the [KiCad and STL clearance check](FIT.md) before routing and again on the final outputs. Bind actual source hashes to one assembly revision and one coordinate system. Test interior contours, corner radii, ribs, populated faces and mating features against operating limits including locator play. Run one intentionally wrong revision or shifted board as a negative control. If a shell, placement, harness or supplier drawing changes, invalidate its downstream checks. Keep board-only DRC, dimensional fit, assembly and first-article results separate.
 
