@@ -4,6 +4,8 @@
 
 ### Added
 
+- A 3D harness check for mixed wire lengths. It reports the sampled jacket gap, lower bound after spacing and motion allowances, and margin to the requested target.
+
 - A two-layer zone coverage check that distinguishes openings at a route’s own plated terminals and vias from other gaps. Added custom router retry and endpoint checks to the routing guidance.
 
 - Application-specific trade-off guidance and a review script to distinguish requirements, risk-limited trials and justified preferences.

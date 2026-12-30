@@ -9,9 +9,13 @@ Start with a section through the tightest interface. Record units, board revisio
 
 Classify each gap by its purpose. Preserve required insulation, full engagement and damage-free travel. A suggested assembly allowance needs a process basis. A narrow reveal is a styling preference unless specified. For a hand-inserted plug, sweep the approach angles users can reach together with locator play. For a guided plug, check misalignment before the guides engage and the smaller range they enforce afterwards. If a corner catches, compare a local lead-in with a wider opening. Verify the remaining wall and repeat insertion with limiting parts before accepting less margin. [Access] [Stack]
 
+When a preferred allowance is missed, compare the simplest change with keeping the design. Record the source, remaining functional margin, failure mechanism, cost and test that would settle the choice. Keep the warning visible. Require evidence before accepting a deviation and revisit it when inputs change.
+
+For a charging coil, check both stack extremes against the selected parts' drawings and application limits. At minimum space include adhesive, lead exits and cell swelling. Check for ferrite stress and cell pressure. At maximum winding separation test delivered power with realistic offset, tilt and nearby metal. Verify heat and foreign-object detection across the operating range. A mechanical fit alone leaves charging performance open.
+
 ## Register the full assembly before release
 
-For a purchased lead, [trace both dimension arrows and check routed length](LEADS.md) before accepting the cable model. Sweep insertion and closure with the plug and tool in place.
+For a purchased lead, [trace both dimension arrows and check routed length](LEADS.md) before accepting the cable model. [Check mixed wire lengths](LEADS.md#check-mixed-wire-lengths) and keep the worst pair and remaining margin. Sweep insertion and closure with the plug and tool in place.
 
 Check [package and probe access](ACCESS.md) for every moved part and test point, including land-only footprints.
 
