@@ -7,6 +7,8 @@ description: "Audit an enclosure for manufacture and assembly (DFM and DFA). Use
 
 Ask for revision, annotated sections, BOM and variants, resin and finish, process, factory capability, tooling constraints, service intent and critical surfaces. Mark the assembly datums, cosmetic faces, sealing lands and dimensions that must survive any proposed edit.
 
+Separate mandatory material ratings, joint strength and fit from supplier starting points and preferred finishes. Apply each limit to its stated grade, process and use. For example, a printed latch can demonstrate access while leaving the moulded latch's life open. If the preferred texture requires draft that removes engagement, compare a smooth local land with moving the split. Ask the toolmaker to confirm ejection and test retention after cycling in the intended resin. Record the cost and visible finish change for each viable option. [Snap] [Mould] [Release]
+
 ## Lock the release inputs
 
 Reconcile the production board and assembly revisions to the tray, face, harness and fixture actually tested. Record their hashes and the transformation between datums. Require evidence of interior outline clearance, population height, antenna proximity where applicable and the entire insertion path. Reopen affected checks when a drawing, process or part changes. Hold a request for production if it only contains a stand-in plate or an earlier routed revision. With enclosure-design installed, run its registered fit check before handing off the assembly.

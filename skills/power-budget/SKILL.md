@@ -7,6 +7,8 @@ description: "Build a duty-cycle power budget, size a battery for a runtime targ
 
 Ask for the mission duration and repeating profile, voltage at each rail, pack discharge data, protection and regulator limits, temperatures and age. Record units and label every input as measured, guaranteed, typical or assumed. Give a conditional estimate if the cell or mode data are incomplete.
 
+Separate the required voltage at the load from a preferred percentage reserve. A smaller reserve may be reasonable if worst-case cable drop, component spread, temperature, inrush and errors are bounded and the resulting margin is verified. Document costs and the actual test. Unknown reset risk remains open. Correct likely dropouts or possible damage before use.
+
 ## Bring each interval back to the cell
 
 1. Divide the cycle into non-overlapping intervals that cover it exactly. Split simultaneous radio, sensor or startup activity into its own state. Record duration, load and source for each. A measured whole-device cell trace already includes downstream losses. [Charge]

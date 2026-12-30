@@ -7,6 +7,8 @@ description: "Develop industrial design options for handheld or wearable electro
 
 Write a short use sequence, from picking up the device through attachment, operation, removal and charging. Identify intended users, handedness, gloves, clothing range, posture, motion, visibility and wear duration. Mark each acceptance criterion as specified, proposed or unknown. Use population data relevant to the intended wearers. Use the NASA handbook for its method. Obtain garment dimensions from the target group. [Human]
 
+Separate safe release and required retention from recommended grip geometry and preferred feel. Observe the pull directions users actually choose. A straight pull in a fixture can miss a one-handed peel from fabric or an angled lift that tips a charging base. Test the observed range and foreseeable misuse, including snagging, on a restrained mock-up first. Compare changing leverage with increasing retention force. Record slip, peak release effort and any new hazard. Rank feel only among options meeting the safety and use limits. [Human] [Moment]
+
 ## Check the radio in the worn configuration
 
 Ask for the exact module manual, stackup and assembled placement. List conductive trim, battery, spring contacts, speaker, haptics, magnets, targets and dock hardware. Check each antenna in three dimensions including the body-facing side, garment hardware and every accessory state. Preserve the mechanical clearances separately from copper rules. Record antenna efficiency or link margin, device orientations, garments and operating range for a representative trial. An unresolved vendor exception stays open. If installed, use the enclosure-design skill to run the geometry regression.

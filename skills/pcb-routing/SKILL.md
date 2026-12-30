@@ -7,6 +7,8 @@ description: "Set up and audit KiCad placement, net classes, planes, differentia
 
 Start with the board revision, fitted schematic, package codes, mechanical interfaces and proposed fabricator. Write down which evidence is missing. A fully connected layout can still fail a pair, plane, assembly or power requirement.
 
+Use [the trade-off review](TRADEOFFS.md) before changing placement, adding layers or rejecting a routed candidate over a guideline. Separate applicable requirements from recommendations and local preferences. Keep the failure mechanism, margin, consequence, likelihood and verification with the original warning.
+
 ## 1. Make a constraint table
 
 Use [SheetsData](https://sheetsdata.com) to look up the exact package and interface revisions. Use read_datasheet for pin maps, recommended layout, switching loop and keepout drawings. Check the figures and footnotes, especially hatched areas and views from underneath. Use check_design_fit for operating limits where applicable. Verify extracted numbers against manufacturer pages. If unavailable, use the original drawings and keep missing facts open.
@@ -45,12 +47,13 @@ Before the search, record the expected pins and track limits independently of th
 
 [Inspect ignored DRC rules and exclusions](DRC.md) before accepting a clean report. Repeat the board checks on a private copy with exclusions cleared and ignored rules visible.
 
-Run ERC, DRC with zone refill and schematic parity in the installed KiCad version. Count opens, rule exceptions, unrecognized nets and missing source-backed limits. Compare every candidate on the same endpoints. Compare both legs of each local supply with the [same-face copper check](LOCAL.md). Identify the exact power and return pins and the capacitor value. Check the switching node, energy storage and output sense paths separately. Repeat with all loads connected and investigate any longer remote feed. Use the [pair screen](PAIR.md) on the actual saved board, then inspect the longest discontinuities, via transitions, adjacent reference fills, ground continuity, switch loop and analogue isolation. Check the finished assembly including its connectors, cable and dock. Verify impedance and timing against the shop stack and interface specification. Plan receiver, emissions, rail and noise measurements.
+Run ERC, DRC with zone refill and schematic parity in the installed KiCad version. Count opens, rule exceptions, unrecognized nets and missing source-backed limits. Compare every candidate on the same endpoints. Compare both legs of each local supply with the [same-face copper check](LOCAL.md). Identify the exact power and return pins and the capacitor value. Check the switching node, energy storage and output sense paths separately. Repeat with all loads connected and investigate any longer remote feed. For a reversible USB 2.0 receptacle, [trace both plug orientations](ORIENTATIONS.md) on the saved two-layer board. Check the full duplicate-pad links, unused arms, active vias and skew separately. [USB] [TI] Use the [pair screen](PAIR.md) on unbranched sections. Then inspect the longest discontinuities, via transitions, adjacent reference fills, ground continuity, switch loop and analogue isolation. Check the finished assembly including its connectors, cable and dock. Verify impedance and timing against the shop stack and interface specification. Plan receiver, emissions, rail and noise measurements.
 
 Reject violations of hard requirements first. Compare surviving candidates by margins, fabrication cost, routing area, via count and repair effort. Report what changed, what got worse and why. Preserve negative controls, the chosen board and a short reproducible comparison. Never claim global optimality from a successful run.
 
 ## Sources
 
+- [USB] USB Type-C Cable and Connector Specification, Release 2.5, March 2026, p. 76, Table 3-4 and note 1 on receptacle pins and duplicate-pad links.
 - [KiCad] PCB Editor 10.0, Board Setup, tuning profiles, routing differential pairs, rule areas and custom rules, especially the constraint table for gap and uncoupled length.
 - [TI] SPRAAR7J, high-speed layout guidance §§2.3–2.4 and 3, pp. 6–12 including §3.9 on matching via counts. Use the device-specific specification and stack for numerical limits.
 - [ADI] MT-031, especially p. 16, converter and clock placement and partitioning.
@@ -58,6 +61,7 @@ Reject violations of hard requirements first. Compare surviving candidates by ma
 - [Pairs] Yan, Wu, Ma and Wong, On the Escape Routing of Differential Pairs, ICCAD 2010, pp. 614–620, DOI 10.1109/ICCAD.2010.5654214 (publisher metadata). Pair constraints during escape routing.
 
 [KiCad]: https://docs.kicad.org/10.0/en/pcbnew/pcbnew.pdf
+[USB]: https://www.usb.org/document-library/usb-type-cr-cable-and-connector-specification-release-25
 [TI]: https://www.ti.com/lit/an/spraar7j/spraar7j.pdf
 [ADI]: https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf
 [Router]: https://api.crossref.org/works/10.1145/201310.201328

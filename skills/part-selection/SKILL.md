@@ -7,6 +7,8 @@ description: "Select or replace electronic components against datasheets. Use to
 
 Define the job, new design or substitution, and the limits at the part pins. Separate mandatory ranges and tolerances from preferences. Capture supply over startup and load, ambient or junction range as specified, duty, interface, required accuracy, physical envelope, approved changes and availability constraints. An unspecified hard limit remains an open decision.
 
+Apply each limit only in its specified mode and for the exact suffix. A suggested divider value may change if bias, tolerance, leakage and power still meet the required accuracy. Record the worst residual error, cost saved and check at the corners. Keep credible damage and medium or high intermittent failure risks open.
+
 ## Build the evidence table
 
 1. Resolve manufacturer, complete order code, package drawing and temperature grade against the ordering addendum. Match the returned document to the requested device. If it covers a family, identify the exact variant column and footnotes. Discard a summary for another component. [Guide] [TMP117]

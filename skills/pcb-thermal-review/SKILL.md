@@ -7,6 +7,8 @@ description: "Review PCB heating and ambient sensor error in an enclosure. Use f
 
 State the question first. A semiconductor junction limit and an air measurement accuracy budget need different measurements. Record the board revision, package, copper, enclosure, orientation, neighbouring loads, airflow, ambient reference location, duty and time to equilibrium. Draw heat paths through the board, package, mounts and air. [Package] [Air]
 
+Determine whether the reference copper area is mandatory or an example for a different duty cycle. Compare transient heating, sustained fault load and actual enclosure margins before growing the board. A small comfort preference can be tried on a safe mockup. Resolve credible damage or recurring thermal shutdown before use.
+
 ## Estimate a junction temperature
 
 1. Obtain dissipated watts **in the device** for each load case. If using electrical input less delivered output, define the measurement boundary and exclude losses outside the package. Mark unknown losses and repeat with plausible bounds. [Package]

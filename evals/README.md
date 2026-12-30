@@ -8,6 +8,14 @@ Two additional [prompts](prompts/pcb-routing) tested the [routing skill](../skil
 
 The [pair tests](../tests/test_pair.py) use synthetic tracks with unequal lengths, reversed directions, diagonal segments, partial overlaps, layer changes and invalid inputs. A supplied production stack and physical validation remain necessary for release.
 
+### Reversible receptacle geometry
+
+**Question.** Both data nets have 9 mm of track and two through vias. Can we sign off either plug orientation from these totals?
+
+**Expected and observed.** Hold. In the [synthetic tests](../tests/test_oriented_pair.py), a 5 mm direct path and a 9 mm path with two 0.60 mm transitions give 5.20 mm skew when the two nets take opposite routes. The [orientation screen](../skills/pcb-routing/ORIENTATIONS.md) flagged skew and unequal active via counts in both orientations. Matching the branches removed both findings. A separate tee with 2 mm arms exceeded the USB-IF 3.5 mm shorting recommendation despite meeting a 2 mm unused-arm limit. These cases exercise geometry only. The sample limits for the first case serve as regression boundaries.
+
+With KiCad 10.0.9 Python, `python3 -B -m unittest discover -s tests -p test_oriented_pair.py -v` passed all nine tests. Saved and reloaded synthetic boards reproduced the direct and swapped results and rejected a missing connection, four copper layers and a duplicated connector reference. Environments without `pcbnew` skip the native round trip. These checks leave the paired evaluation scores unchanged.
+
 ## Additional deterministic geometry checks
 
 The [assembly regressions](../tests/test_fit.py) use an invented closed tray with a 24 × 36 mm pocket and a 22 × 34 mm board. Run the test file with the repository validation requirements installed. The positive case expects 1 mm side clearance. A 26 mm board must fail with 68 mm² outside the cavity despite fitting the exterior. A synthetic 8 mm antenna gap fails the 8.2 mm allowance. Other cases exercise a protrusion above the midplane, a boss, coordinate errors, stale files and missing inputs.
