@@ -4,6 +4,8 @@
 
 ### Added
 
+- A cable length and endpoint check with separate handling for wire-entry and plug-tip dimensions.
+
 - Board layer comparison with a two-layer starting point, alternate layouts and SheetsData evidence guidance. The record checker flags skipped lower counts and incomplete product reviews.
 
 - Optional registered KiCad and housing checks with revision validation, interface offsets, module-to-metal clearance and synthetic failure regressions. Expanded release guidance in four skills.
