@@ -14,6 +14,12 @@ The [assembly regressions](../tests/test_fit.py) use an invented closed tray wit
 
 A separate review exercised a fresh synthetic case and reproduced the size, antenna, upper shelf, offset and face failures. Empty interfaces and duplicate result keys had escaped the first implementation. Both now have regression tests. These are executable checks only. The paired reasoning results below remain the earlier evaluation.
 
+## DC supply regression
+
+Can the [example remote sensor](../skills/power-budget/examples/remote-sensor.json) stay within 11.1–13 V at both load extremes? The shared 0.4 Ω loop carries 100 mA at maximum load. The final branch carries 80 mA through 0.5 Ω and loses up to 0.30 V in a protection element. The expected minimum is `11.4 − 0.100 × 0.4 − 0.080 × 0.5 − 0.30 = 11.02 V`. The [script](../skills/power-budget/scripts/headroom.py) reported 11.36–12.59 V at the inlet and 11.02–12.46 V at the sensor, failing the latter by 80 mV. Raising the hypothetical source minimum to 11.48 V produces a warning for zero margin.
+
+The [executable checks](../tests/test_headroom.py) also cover unloaded overvoltage, current at the common inlet, decimal boundaries and invalid inputs. A separate reviewer copied the skill and tested a 3.10–3.60 V panel and display, drawing 170 mA through the panel feed and 150 mA through the display branch. The display missed its 2.90 V minimum by 43.5 mV. A 2.85 V minimum variant passed by 6.5 mV. Both exit codes matched expectations. These deterministic checks leave the original paired evaluation scores unchanged.
+
 ## Cases and reviewer findings
 
 Each score links to the saved answers in prompt order. Follow a skill name to resolve the source labels in those answers. The expected outcomes include the arithmetic and review notes.

@@ -4,6 +4,8 @@
 
 ### Added
 
+- A steady DC supply check for low and high voltage, shared branch loads and current margin at each receiving node.
+
 - A saved-route check for missing targets, changed pins, forbidden layers, narrow tracks and excess vias. It checks that KiCad actually completed schematic parity.
 
 - Offline comparison of saved KiCad copper zones against per-layer Gerber X2 regions.

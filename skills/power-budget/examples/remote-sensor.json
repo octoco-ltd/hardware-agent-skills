@@ -1,0 +1,21 @@
+{
+  "source_V": [11.4, 12.6],
+  "path": [
+    {
+      "name": "inlet",
+      "local_mA": [10, 20],
+      "limit_mA": 120,
+      "loop_ohm": [0.2, 0.4],
+      "drop_V": [0, 0],
+      "operating_V": [10, 13]
+    },
+    {
+      "name": "sensor",
+      "local_mA": [40, 80],
+      "limit_mA": 90,
+      "loop_ohm": [0.25, 0.5],
+      "drop_V": [0.12, 0.30],
+      "operating_V": [11.1, 13]
+    }
+  ]
+}
