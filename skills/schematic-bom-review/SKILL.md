@@ -7,6 +7,10 @@ description: "Review a schematic, netlist or BOM before a board build. Use for f
 
 Record board revision, fitted variant, intended operation and evidence available. Identify missing pages and unverified layout. With a BOM alone, check part identity and population and leave connectivity open. With a schematic alone, flag what needs the fitted list.
 
+## Bound the conclusion
+
+Identify whether the request covers a bare board or an assembled product. Report any missing housing, antenna integration, supplier harness and mating-contact checks separately. A clean schematic or sourced BOM cannot close those items. For an assembly, reconcile the files to one placement and mechanical revision before recommending a build. Use enclosure-design for the registered clearance check when available.
+
 ## Reconcile before calculating
 
 - Expand grouped rows by reference designator. Reconcile symbol, value, quantity, manufacturer order code, package, footprint and fitted status. Resolve multi-unit symbols and deliberate alternatives before reporting duplicates. Keep a separate list of omitted and do-not-populate (DNP) parts. A DNP footprint may still be present in layout. [CAD]

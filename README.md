@@ -15,6 +15,8 @@ Use these [Agent Skills](https://agentskills.io/specification) to review a board
 | [Microphone port](skills/microphone-port/SKILL.md) | Port section, package, vent and use position | Clipping and leakage checks, staged response tests |
 | [PCB thermal review](skills/pcb-thermal-review/SKILL.md) | Dissipation, board construction and temperatures | Junction margin or sensor bias and a measurement plan |
 
+See the [KiCad and housing check](skills/enclosure-design/FIT.md) for an offline outline, port and antenna regression with a revision manifest. Its geometry dependencies install separately from the other skills.
+
 ## Install
 
 From a local clone of this repository, choose the directory for your agent. These shell examples install one skill for your account. Check for an existing copy before updating.

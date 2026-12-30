@@ -4,6 +4,8 @@
 
 ### Added
 
+- Optional registered KiCad and housing checks with revision validation, interface offsets, module-to-metal clearance and synthetic failure regressions. Expanded release guidance in four skills.
+
 - Eight skills for enclosure fit, wearable design, manufacturing and assembly, part selection, schematic and BOM review, battery sizing, microphone ports and PCB thermal review.
 - A Python calculator for duty-cycle current, runtime and usable or nominal capacity.
 - Primary source lists, SheetsData setup, paired [evaluations](evals/README.md) and reviewer notes.

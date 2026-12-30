@@ -2,6 +2,12 @@
 
 On 29 December 2026, independent reviewers checked two tasks per skill. **All 16 baseline answers and all 16 answers with the skills passed the core tasks.** The paired answers show differences in source use, reasoning and proposed tests. The tie provides no evidence of a higher pass rate.
 
+## Additional deterministic geometry checks
+
+The [assembly regressions](../tests/test_fit.py) use an invented closed tray with a 24 × 36 mm pocket and a 22 × 34 mm board. Run the test file with the repository validation requirements installed. The positive case expects 1 mm side clearance. A 26 mm board must fail with 68 mm² outside the cavity despite fitting the exterior. A synthetic 8 mm antenna gap fails the 8.2 mm allowance. Other cases exercise a protrusion above the midplane, a boss, coordinate errors, stale files and missing inputs.
+
+A separate review exercised a fresh synthetic case and reproduced the size, antenna, upper shelf, offset and face failures. Empty interfaces and duplicate result keys had escaped the first implementation. Both now have regression tests. These are executable checks only. The paired reasoning results below remain the earlier evaluation.
+
 ## Cases and reviewer findings
 
 Each score links to the saved answers in prompt order. Follow a skill name to resolve the source labels in those answers. The expected outcomes include the arithmetic and review notes.

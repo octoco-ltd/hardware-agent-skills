@@ -1,11 +1,19 @@
 ---
 name: enclosure-design
-description: "Design or review a small PCB case from board and part drawings. Use for wall and boss sizing, snap fits, tolerance stacks, sealed lids, buttons and LED light pipes."
+description: "Design or review a small PCB case from board and part drawings. Use for KiCad PCB-to-housing clearance, antenna keep-outs, port alignment, wall and boss sizing, snap fits, tolerance stacks, sealed lids, buttons and LED light pipes."
 ---
 
 # Fit a case around a board
 
 Start with a section through the tightest interface. Record units, board revision, datums, locating features, outline and hole limits, component heights on both faces and the mating plug envelope. Draw the plug and cable during insertion as well as when seated. State which dimensions came from drawings, quotes or assumptions. [Snap] [Access]
+
+## Register the full assembly before release
+
+Run the [KiCad and STL clearance check](FIT.md) before routing and again on the final outputs. Bind actual source hashes to one assembly revision and one coordinate system. Test interior contours, corner radii, ribs, populated faces and mating features against operating limits including locator play. Run one intentionally wrong revision or shifted board as a negative control. If a shell, placement, harness or supplier drawing changes, invalidate its downstream checks. Keep board-only DRC, dimensional fit, assembly and first-article results separate.
+
+For a radio, translate each manufacturer keep-out into the installed orientation. Include conductive parts outside the PCB in every use position. Cite the exact module and manual. The numerical limits in the example are synthetic. For example, u-blox separates nearby large metal from its on-board copper and ground rules for one module family. Review both and measure the enclosed radio in use. [Module]
+
+For spring contacts, compare the entire working interval with the travel and force curves, including tilt and wear. Evaluate the first possible contact on approach, last break on withdrawal, power shutdown latency and residual voltage. Check an incomplete and a reversed insertion. Treat missing stroke data and unverified energized contacts as blockers. Use the actual harness drawing and connector exit, free length, termination allowance, bend limits and assembly order. Test the shortest and longest leads with a relaxed path.
 
 ## Budget clearance before choosing a wall
 
@@ -40,6 +48,8 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 
 ## Sources
 
+- [Module] u-blox NORA-B1 system integration manual UBX-20027617 R10, sections 6.3.3 and 8.3.3.1. Use only for the applicable module variant.
+
 - [Snap] Formlabs, Snap-fit joints, material selection, best practices and case design steps.
 - [Access] MIT 2.009, Design for assembly, access, insertion and mistake prevention.
 - [Stack] Apple Rubber, Tolerance Stack-Up, illustration 5.5.
@@ -71,3 +81,4 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 [Switch]: https://omronfs.omron.com/en_US/ecb/products/pdf/precautions_tactile.pdf
 [Optics]: https://vcclite.com/_pdf/VCC_Lightpipe_Article.pdf
 [Set]: https://www.applerubber.com/blog/a-simple-guide-to-understanding-o-ring-compression-set/
+[Module]: https://content.u-blox.com/sites/default/files/NORA-B1_SIM_UBX-20027617.pdf
