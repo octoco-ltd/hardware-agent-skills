@@ -4,6 +4,8 @@
 
 ### Added
 
+- A same-side access screen for package moves and test points with missing courtyards.
+
 - A cable length and endpoint check with separate handling for wire-entry and plug-tip dimensions.
 
 - Board layer comparison with a two-layer starting point, alternate layouts and SheetsData evidence guidance. The record checker flags skipped lower counts and incomplete product reviews.
