@@ -4,6 +4,10 @@
 
 ### Added
 
+- Application-specific trade-off guidance and a review script to distinguish requirements, risk-limited trials and justified preferences.
+
+- A two-layer KiCad check for each plug orientation, including through-via travel, duplicate-pad links, unused branches and unequal active via counts.
+
 - A steady DC supply check for low and high voltage, shared branch loads and current margin at each receiving node.
 
 - A saved-route check for missing targets, changed pins, forbidden layers, narrow tracks and excess vias. It checks that KiCad actually completed schematic parity.

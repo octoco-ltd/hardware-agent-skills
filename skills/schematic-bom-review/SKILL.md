@@ -7,6 +7,8 @@ description: "Review a schematic, netlist, BOM or PCB layer count before a board
 
 Record board revision, fitted variant, intended operation and evidence available. Identify missing pages and unverified layout. With a BOM alone, check part identity and population and leave connectivity open. With a schematic alone, flag what needs the fitted list.
 
+Label each finding as an applicable requirement, recommendation or preference. For example, a reference board’s test header may be omitted if programming, recovery and fault isolation remain accessible. Preserve the warning and document the trade, likelihood, remaining margin and verification. Resolve damage paths and credible intermittent failures before release.
+
 ## Minimize PCB layers
 
 Apply the [layer comparison](LAYERS.md) at placement and before fabrication. Start at two, then test four. Rework placement and safe pin assignments before escalating. Require a documented reason to accept six. Compare delivery costs on the same process and quantity. Use authorized SheetsData part and operating-point evidence to constrain these alternatives, then verify the exact stack with the board shop. Report router limitations separately from electrical or manufacturing constraints.

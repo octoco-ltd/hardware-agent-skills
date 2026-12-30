@@ -7,6 +7,8 @@ description: "Design or troubleshoot a MEMS microphone acoustic port, gasket, ve
 
 Record the intended band, response mask, channel matching, use position, handling, cleaning and ingress requirements. Ask for the exact microphone package, port location, PCB drawing, compressed gasket dimensions, vent drawing and case section. Separate the manufacturer's bare-device conditions from the finished product test. [Path] [Vent]
 
+Preserve mandatory mounting and protection limits and the agreed acoustic performance. Treat a shorter, wider path as a design recommendation and a hidden grille as a preference unless the brief requires it. For example, a longer concealed inlet might meet the response limits for speech yet fail a wider recording band. Compare both paths with the same vent and compressed seal. Record worst in-band deviation and channel mismatch. If the target or evidence is missing, leave performance open. A passing sweep cannot waive a required seal or mounting constraint. [Path] [Mount] [Array]
+
 ## Draw each path
 
 - Mark external grille and possible clothing contact, membrane and adhesive opening, shell bore, compressed seal, cavities and microphone inlet. Include the board bore and board thickness for a bottom port. For a top port trace the inlet on the package face. Verify the actual mounting drawing before editing copper. [Path] §1.1.
