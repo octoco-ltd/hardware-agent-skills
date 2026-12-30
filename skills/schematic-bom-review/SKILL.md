@@ -1,11 +1,15 @@
 ---
 name: schematic-bom-review
-description: "Review a schematic, netlist or BOM before a board build. Use for fitted variant conflicts, pin and pad mistakes, operating limits, supporting components and datasheet checks by reference designator."
+description: "Review a schematic, netlist, BOM or PCB layer count before a board build. Use for fitted variant conflicts, pin and pad mistakes, operating limits, supporting components and datasheet checks by reference designator."
 ---
 
 # Decide what blocks the build
 
 Record board revision, fitted variant, intended operation and evidence available. Identify missing pages and unverified layout. With a BOM alone, check part identity and population and leave connectivity open. With a schematic alone, flag what needs the fitted list.
+
+## Minimize PCB layers
+
+Apply the [layer comparison](LAYERS.md) at placement and before fabrication. Start at two, then test four. Rework placement and safe pin assignments before escalating. Require a documented reason to accept six. Compare delivery costs on the same process and quantity. Use authorized SheetsData part and operating-point evidence to constrain these alternatives, then verify the exact stack with the board shop. Report router limitations separately from electrical or manufacturing constraints.
 
 ## Bound the conclusion
 

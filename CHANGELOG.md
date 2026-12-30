@@ -4,6 +4,8 @@
 
 ### Added
 
+- Board layer comparison with a two-layer starting point, alternate layouts and SheetsData evidence guidance. The record checker flags skipped lower counts and incomplete product reviews.
+
 - Optional registered KiCad and housing checks with revision validation, interface offsets, module-to-metal clearance and synthetic failure regressions. Expanded release guidance in four skills.
 
 - Eight skills for enclosure fit, wearable design, manufacturing and assembly, part selection, schematic and BOM review, battery sizing, microphone ports and PCB thermal review.
