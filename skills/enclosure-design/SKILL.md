@@ -1,6 +1,6 @@
 ---
 name: enclosure-design
-description: "Design or review a small PCB case from board and part drawings. Use for KiCad PCB-to-housing clearance, installed package heights, antenna keep-outs, port alignment, wall and boss sizing, snap fits, tolerance stacks, sealed lids, buttons and LED light pipes."
+description: "Design or review a small PCB case from board and part drawings. Use for KiCad PCB-to-housing clearance, installed package heights, straight links between stacked boards, antenna keep-outs, port alignment, wall and boss sizing, snap fits, tolerance stacks, sealed lids, buttons and LED light pipes."
 ---
 
 # Fit a case around a board
@@ -14,6 +14,8 @@ When a preferred allowance is missed, compare the simplest change with keeping t
 For a charging coil, check both stack extremes against the selected parts' drawings and application limits. At minimum space include adhesive, lead exits and cell swelling. Check for ferrite stress and cell pressure. At maximum winding separation test delivered power with realistic offset, tilt and nearby metal. Verify heat and foreign-object detection across the operating range. A mechanical fit alone leaves charging performance open.
 
 ## Register the full assembly before release
+
+For loose straight wires joining parallel boards, [register both sets of plated holes](LINKS.md) before choosing wire or replacing a connector. Check the net pairs, minimum bores and assembly offset. Keep tilt disabled unless the process can accommodate it. [Stack]
 
 For a purchased lead, [trace both dimension arrows and check routed length](LEADS.md) before accepting the cable model. [Check mixed wire lengths](LEADS.md#check-mixed-wire-lengths) and keep the worst pair and remaining margin. Sweep insertion and closure with the plug and tool in place.
 
