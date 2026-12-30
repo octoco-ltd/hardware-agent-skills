@@ -4,6 +4,8 @@
 
 ### Added
 
+- Offline comparison of saved KiCad copper zones against per-layer Gerber X2 regions.
+
 - Offline preflight for ignored board rules and DRC exclusions, with an optional private copy for repeat checks.
 
 - A KiCad copper check for short power and return paths between two pads on the same face.
