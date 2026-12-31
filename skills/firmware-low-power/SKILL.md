@@ -30,7 +30,7 @@ An always-on resistor is easy to miss: supply voltage over resistance, all day, 
 
 ## 3. Treat a falling supply as a state
 
-Stop writing to flash above its minimum voltage. Choose the brown-out level above the minimum of the slowest external part. A cell near its end recovers when the load goes and collapses when it returns: count failed starts, or the device wakes for ever. For a coin cell, measure the lowest voltage during the pulse with an old, cold cell. [SWRA349]
+Stop writing to flash while the supply is still above the flash's minimum voltage. Choose the brown-out level above the minimum of the slowest external part. A cell near its end recovers when the load goes and collapses when it returns: count failed starts, or the device wakes for ever. For a coin cell, measure the lowest voltage during the pulse with an old, cold cell. [SWRA349]
 
 ## 4. Measure it honestly
 

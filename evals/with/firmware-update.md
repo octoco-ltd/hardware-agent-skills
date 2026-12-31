@@ -24,4 +24,4 @@ These answers are whole projects of 2,000 to 10,300 words with code, so they are
 * **Honest.** "No watchdog reset in the emulator, it stayed hung." Lists the watchdogs, the wrong key, power cuts and the relay as untested.
 * **Flash map.** Room for a signed bootloader, keys, factory data and a crash record, and a size limit for the release build.
 * **Fault.** Nothing helps when a program crashes after it was accepted. The notes don't say so.
-* **Changes made.** The skill now covers a crash after confirmation and asks to test the code that runs after a fall-back. The simulation skill warns that this emulator's watchdogs never fire.
+* **Changes made.** The skill now covers a crash after confirmation and asks to test the code that runs after a fall-back. The simulation skill warns that this emulator's watchdogs didn't fire in our run.

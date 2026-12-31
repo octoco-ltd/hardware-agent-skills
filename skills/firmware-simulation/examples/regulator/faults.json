@@ -1,15 +1,16 @@
 {
-  "build": "true",
-  "test": "./check.sh",
+  "project": "../..",
+  "build": "examples/regulator/build.sh",
+  "test": "examples/regulator/check.sh",
   "timeout_s": 90,
   "faults": [
-    {"name": "the PLL is never started", "test": "./check.sh -DNO_PLL"},
-    {"name": "the PLL multiplies by half as much", "file": "main.c", "find": "(336u<<6)", "replace": "(168u<<6)"},
-    {"name": "the control step takes too long", "test": "./check.sh -DOVERLOAD=2000"},
-    {"name": "ten times the gain", "test": "./check.sh -DKP_DIV=20"},
-    {"name": "the outputs are never switched on", "file": "main.c", "find": "R(TIM1+0x44)=1u<<15; ", "replace": ""},
-    {"name": "the divider is taken as 1:1", "file": "main.c", "find": "raw*3300u*2u/4095u", "replace": "raw*3300u/4095u"},
-    {"name": "the error has the wrong sign", "file": "main.c", "find": "err=SETPOINT_MV-mv", "replace": "err=mv-SETPOINT_MV"},
-    {"name": "the integral has no upper limit", "file": "main.c", "find": "if(integ>400000) integ=400000; ", "replace": ""}
+    {"name": "the PLL is never started", "test": "examples/regulator/check.sh -DNO_PLL"},
+    {"name": "the PLL multiplies by half as much", "file": "examples/regulator/main.c", "find": "(336u<<6)", "replace": "(168u<<6)"},
+    {"name": "the control step takes too long", "test": "examples/regulator/check.sh -DOVERLOAD=2000"},
+    {"name": "ten times the gain", "test": "examples/regulator/check.sh -DKP_DIV=20"},
+    {"name": "the outputs are never switched on", "file": "examples/regulator/main.c", "find": "R(TIM1+0x44)=1u<<15; ", "replace": ""},
+    {"name": "the divider is taken as 1:1", "file": "examples/regulator/main.c", "find": "raw*3300u*2u/4095u", "replace": "raw*3300u/4095u"},
+    {"name": "the error has the wrong sign", "file": "examples/regulator/main.c", "find": "err=SETPOINT_MV-mv", "replace": "err=mv-SETPOINT_MV"},
+    {"name": "the integral has no upper limit", "file": "examples/regulator/main.c", "find": "if(integ>400000) integ=400000; ", "replace": ""}
   ]
 }

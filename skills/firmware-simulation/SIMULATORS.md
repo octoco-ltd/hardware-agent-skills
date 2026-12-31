@@ -8,7 +8,7 @@ Checked on 31 December 2026. **Ran** means that we installed and ran it on Ubunt
 | --- | --- | --- | --- |
 | Zephyr application | `native_sim` with Twister, sensors behind emulated I2C and SPI [Zephyr] | Renode for the real binary; QEMU `mps2/an505` with `-icount` | CPU load (code takes no time in `native_sim`), clock setup, the chip's own drivers |
 | STM32 and other Cortex-M without an operating system, or with FreeRTOS | Renode with Robot Framework (ran) [Renode] | Logic on the PC | Clock mistakes on the F4 and similar models, converter timing |
-| ESP32, S3, C3 | ESP-IDF `linux` target or plain PC tests for logic; Espressif's QEMU for boot, partitions, flash and eFuse (ran) [ESP] | Renode for Zephyr on ESP32 | In QEMU: I2C, SPI, ADC, pin routing, Wi-Fi, Bluetooth, watchdogs |
+| ESP32, S3, C3 | ESP-IDF `linux` target or plain PC tests for logic; Espressif's QEMU for boot, partitions, flash and eFuse (ran) [ESP] | Renode for Zephyr on ESP32 | In QEMU: I2C, SPI, ADC, pin routing, Wi-Fi, Bluetooth, watchdogs (Espressif says that the timer-group ones are emulated; none fired in our runs) |
 | RP2040 | rp2040js (ran) [RP2040] | PC tests | Writing flash |
 | RP2350 | PC tests | See the watch list | The chip |
 | AVR | simavr (ran) [simavr] | avr8js, a library | Analogue behaviour, fuses, brown-out |
@@ -29,7 +29,7 @@ Upstream QEMU's STM32 boards have no I2C, DMA, flash interface, watchdog or cloc
 | Right STM32F405 clock setup, QEMU 8.2.2 | Hangs for ever | Works | The clock block is not modelled |
 | Scanned I2C with nothing attached, Espressif's QEMU 9.2.2 | A sensor at 0x48 reports 25 °C | Nothing there | A driver for it would "pass" |
 | Wrote SPI or read the ADC, same | Hangs for ever | Works | Always use `timeout` |
-| Hung a program on purpose, ESP32-S3, same, watchdogs of 5 and 30 s on | Still hung after 20 minutes | The watchdogs reset it | Test every watchdog on the board. A hang test here proves nothing |
+| Hung a program on purpose, ESP32-S3, same, watchdogs of 5 and 30 s on | Still hung after 20 minutes | The watchdogs reset it. Espressif says that the timer-group watchdogs are emulated and the RTC one isn't; here neither the 5 s task watchdog nor the 30 s RTC watchdog did | Test every watchdog on the board. A hang test here proves nothing |
 | Left out the PLL, LabWired 0.28.0 | 1998 ticks | About 190 | Fixed CPU clock |
 | Read an unconnected ADC pin, same | A plausible ramp | Nothing there | Invented input |
 | Switching converter at 0.5 µs steps, ngspice 42 | 720 mV ripple | About 100 mV at finer steps | Halve the step until it stops changing |
@@ -53,7 +53,7 @@ timeout -k 5 300 renode/renode-test my.robot </dev/null
 - A C# model loads with `include @Model.cs`, without a build. [The example](examples/regulator/BuckPlant.cs) shows a clocked one.
 - Let the firmware print `t:5`, not `t=5`: Robot Framework reads `=` as a named argument.
 
-**MCUboot's simulator.** 37 tests in 75 s on one core. From 2.5.1 the slow power-cut tests are skipped and still print "ok" unless the variable is set. Up to 2.4 they run unless `MCUBOOT_SKIP_SLOW_TESTS` is set. Select the features that your bootloader uses.
+**MCUboot's simulator.** 37 tests in 75 s on one core. From 2.5.1 the slow power-cut tests are skipped and still print "ok" unless the variable is set. Up to 2.5.0 they run unless `MCUBOOT_SKIP_SLOW_TESTS` is set. Select the features that your bootloader uses.
 
 ```sh
 git clone --depth 1 https://github.com/mcu-tools/mcuboot && cd mcuboot

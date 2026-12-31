@@ -12,7 +12,8 @@ A tag in a comment names a document, a page as the PDF viewer counts it, and wor
     [open: question]   a value that nobody has found in a document yet
 
 sources.json gives the documents. The PDF is read with pdftotext (Poppler). Quote
-a table cell that is broken over two lines in its parts: "TIM2_ CH2".
+only words that stand together, and a table cell that is broken over two lines in its parts:
+"TIM2_" "CH2". Values from two places are two quotes.
 
     {"DS": {"document": "ACME123 datasheet", "revision": "Rev 4, May 2025", "pdf": "docs/acme123.pdf"}}
 
@@ -21,7 +22,8 @@ A document that you read somewhere else, such as SheetsData, says where instead 
 
 The script finds hexadecimal and binary numbers, shifts, and other numbers above 1 that a register, a
 constant or a device tree property is given. It doesn't see a number passed to a function, such as a pin's alternate function,
-nor the bits that a maker's header names. It can't tell whether the words support the value: a person
+the bits that a maker's header names, an enum, a field of a C initialiser (.speed = 400000) or a
+decimal table over several lines. It can't tell whether the words support the value: a person
 or a second reader compares the two. Run it on drivers and board setup, not on the application.
 
 Exit code 0: every value has a source, and every page it could open holds the quoted words. 1: something is open.
@@ -48,7 +50,8 @@ DEFINITION = re.compile(
     r"^\s*(?:#\s*define\s+\w+(?:\([^)]*\))?|(?:pub |static )*const\b[^=]*=|\w+\s*=(?!=))"
     r"(?P<given>[^\n;]*)"
 )
-PROPERTY = re.compile(r"^\s*(?!#)[\w,.-]+\s*=\s*(?:\[(?P<bytes>[^\]]*)|(?P<given><.*))")  # device tree
+LIKE_TAG = re.compile(r"\[(?:own|open)\b|\[\w+ p\.")
+PROPERTY = re.compile(r"(?:^|[{;])\s*(?!#)[\w,.-]+\s*=\s*(?:\[(?P<bytes>[^\]]*)|(?P<given><.*))")  # device tree
 IGNORED = re.compile(r"\(\s*[a-z]\w*\s*\)|\bsizeof\b|(?<![\w)])\.[\w.]+(?=\s*=)")  # casts, .field =
 
 
@@ -60,8 +63,10 @@ def words(text):
     return re.findall(r"[^\W_]+(?:[.,_/+-][^\W_]+)*", text.lower())
 
 
-def squeezed(text):
-    return re.sub(r"\s+", "", text.lower())
+def stands(quote, text):
+    """Whether the quote is there in one piece, whatever the spacing: "5ms" isn't in "7.5ms"."""
+    letters = r"\s*".join(map(re.escape, re.sub(r"\s+", "", quote)))
+    return bool(re.search(rf"(?<![\w.]){letters}(?!\w|\.\d)", text, re.I))
 
 
 class Documents:
@@ -84,11 +89,14 @@ class Documents:
         if not pdf.is_file():
             return None
         if (key, number) not in self.pages:
-            done = subprocess.run(
-                ["pdftotext", "-layout", "-f", str(number), "-l", str(number), str(pdf), "-"],
-                capture_output=True, stdin=subprocess.DEVNULL, timeout=60,
+            # A table reads right by its rows, text in columns by its flow.
+            self.pages[key, number] = "\n\f\n".join(
+                subprocess.run(
+                    ["pdftotext", *way, "-f", str(number), "-l", str(number), str(pdf), "-"],
+                    capture_output=True, stdin=subprocess.DEVNULL, timeout=60,
+                ).stdout.decode(errors="replace")
+                for way in (["-layout"], [])
             )
-            self.pages[key, number] = done.stdout.decode(errors="replace")
         return self.pages[key, number]
 
     def fault(self, key, number, quotes):
@@ -102,8 +110,13 @@ class Documents:
             return f"{key} p. {number} holds no text: look at the page"
         there = set(words(text))
         for quote in quotes:
-            if squeezed(quote) not in squeezed(text) and (gone := set(words(quote)) - there):
+            if len(re.sub(r"[\W_]", "", quote)) < 3:
+                return f'"{quote}" is too short to prove anything'
+            if stands(quote, text):
+                continue
+            if gone := set(words(quote)) - there:
                 return f'{key} p. {number} doesn\'t say "{quote}" (missing: {", ".join(sorted(gone))})'
+            return f'{key} p. {number} has the words of "{quote}", but not together'
         return None
 
 
@@ -133,14 +146,17 @@ def blank(match):
 
 
 def read(path):
-    """For each line: its code without comments and strings, and the tags that start on it."""
+    """For each line: its code without comments and strings, and the tags that start on it. A tag
+    that can't be read is None."""
     text = path.read_text(encoding="utf-8", errors="replace")
     tags = {}
     pattern = HASH if path.suffix in {".py", ".sh", ".yaml", ".yml"} else C_LIKE
     for comment in pattern.finditer(text):
-        for tag in TAG.finditer("" if comment["text"] else comment[0]):
-            line = text.count("\n", 0, comment.start() + tag.start())
-            tags.setdefault(line, []).append(tag)
+        said = "" if comment["text"] else comment[0]
+        good = {tag.start(): tag for tag in TAG.finditer(said)}
+        for start in sorted(good.keys() | {like.start() for like in LIKE_TAG.finditer(said)}):
+            line = text.count("\n", 0, comment.start() + start)
+            tags.setdefault(line, []).append(good.get(start))
     return text.splitlines(), pattern.sub(blank, text).splitlines(), tags
 
 
@@ -152,6 +168,9 @@ def check(path, documents):
         if not line.strip():
             covered = False
         for tag in tags.get(number, []):
+            if tag is None:
+                problems.append((number, "this source can't be read: see how one is written"))
+                continue
             covered = True
             if tag[1] == "open":
                 problems.append((number, f"open: {tag[2].strip()}"))
@@ -185,6 +204,8 @@ def main():
             sources, trusted = sources + checked, trusted + elsewhere
             for number, problem in problems:
                 print(f"{path}:{number + 1}: {problem}")
+            if not values:
+                print(f"{path}: no value found")
     except (InputError, OSError, ValueError, AttributeError, subprocess.SubprocessError) as error:
         print(f"no result: {error}", file=sys.stderr)
         return 2

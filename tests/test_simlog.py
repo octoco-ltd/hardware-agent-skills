@@ -17,6 +17,13 @@ QEMU = """\
 DAC: unimplemented device write (size 4, offset 0x000, value 0x00000001)
 DAC: unimplemented device read  (size 4, offset 0x004)
 Invalid write at addr 0x5FFF0000, size 4, region '(null)', reason: rejected
+stm32f2xx_usart_read: Bad offset 0x1c
+timer[1]: unimplemented device write (size 4, offset 0x044, value 0x00008000)
+"""
+# Wordings that no pattern reads.
+OTHER = """\
+[06:34:23.6302] [WARNING] cpu/uart4: Unsupported stop bits
+some_device: mode 3 is not implemented
 """
 
 
@@ -41,7 +48,8 @@ class SimulatorLogTest(unittest.TestCase):
         result = self.run_log(QEMU)
         self.assertEqual(result.returncode, 1, result.stderr)
         for line in ("DAC: write, 1 times [0x000]", "DAC: read, 1 times [0x004]",
-                     "0x5FFF0000: write, 1 times"):
+                     "0x5FFF0000: write, 1 times", "stm32f2xx_usart: read, 1 times [0x1c]",
+                     "timer[1]: write, 1 times [0x044]"):
             self.assertIn(f"MISSING {line}\n", result.stdout)
 
     def test_known_peripherals_are_listed_but_pass(self):
@@ -49,6 +57,23 @@ class SimulatorLogTest(unittest.TestCase):
                               "--known", "0x5FFF0004")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("known   timer1", result.stdout)
+
+    def test_line_that_no_pattern_reads_is_listed(self):
+        result = self.run_log(RENODE + OTHER, "--known", "timer1", "--known", "DAC",
+                              "--known", "0x5FFF0004")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("MISSING uart4: Unsupported stop bits, 1 times", result.stdout)
+        self.assertIn("MISSING some_device: mode 3 is not implemented, 1 times", result.stdout)
+
+    def test_each_file_has_to_be_a_log(self):
+        with tempfile.TemporaryDirectory() as root:
+            good, empty = Path(root) / "good.log", Path(root) / "empty.log"
+            good.write_text(RENODE.splitlines()[0])
+            empty.write_text("")
+            result = subprocess.run([sys.executable, str(SCRIPT), str(good), str(empty)], text=True,
+                                    capture_output=True)
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("empty.log", result.stderr)
 
     def test_clean_run(self):
         self.assertEqual(self.run_log(RENODE.splitlines()[0]).returncode, 0)

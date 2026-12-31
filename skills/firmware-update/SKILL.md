@@ -60,11 +60,11 @@ Generate them away from the build machine and repository, and let the pipeline a
 
 ## 6. Know the duties
 
-For products with digital elements in the EU, the Cyber Resilience Act has required reports of exploited vulnerabilities since 11 September 2026: a first warning within 24 hours. The other duties apply from 11 December 2027. They include security updates for the support period, at least five years unless the product's expected use is shorter. [CRA14] [CRA13] So the slot size and the keys must last that long. Name the open legal questions and leave the verdict to a person.
+For products with digital elements in the EU, the Cyber Resilience Act has required reports of exploited vulnerabilities and of severe security incidents since 11 September 2026: a first warning within 24 hours. The other duties apply from 11 December 2027. They include security updates for the support period, at least five years unless the product's expected use is shorter. [CRA14] [CRA13] So the slot size and the keys must last that long. Name the open legal questions and leave the verdict to a person.
 
 ## Stop for a person
 
-Burning fuses, locking the debug port, writing production keys, raising a rollback counter and publishing a release can't be undone. Prepare the exact command, say what it ends, try it on a unit that may be lost, and wait for a clear yes. First settle how returned units will be examined.
+Burning fuses, locking the debug port, writing production keys, raising a rollback counter and publishing a release can't be undone. Prepare the exact command, say what it ends, try it on a unit that may be lost, and wait for a clear yes. First settle how returned units will be examined. Some locks end recovery as well: an nRF with both the debug port and the erase command locked can't be opened again. [APProtect]
 
 ## Report
 
@@ -81,6 +81,7 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 - [Notes] MCUboot release notes, 2.5.1.
 - [IDFOTA] ESP-IDF over-the-air updates, rollback and trial start.
 - [HCI] Zephyr 4.4.3, `hci_core.c`, lines 496–505, what happens when the controller doesn't answer.
+- [APProtect] Nordic, access port protection.
 - [CRA13] Regulation (EU) 2024/2847, Article 13, support period.
 - [CRA14] Regulation (EU) 2024/2847, Article 14, reporting. Article 71 has the dates.
 
@@ -88,6 +89,7 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 [Readme]: https://docs.mcuboot.com/readme-zephyr.html
 [Notes]: https://docs.mcuboot.com/release-notes.html
 [IDFOTA]: https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/ota.html
+[APProtect]: https://raw.githubusercontent.com/nrfconnect/sdk-nrf/main/doc/nrf/security/ap_protect.rst
 [HCI]: https://github.com/zephyrproject-rtos/zephyr/blob/v4.4.3/subsys/bluetooth/host/hci_core.c#L496-L505
 [CRA13]: https://www.springlex.eu/en/packages/cra/cra-regulation/article-13/
 [CRA14]: https://www.springlex.eu/en/packages/cra/cra-regulation/article-14/

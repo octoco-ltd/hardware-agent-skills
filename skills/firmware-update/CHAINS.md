@@ -4,11 +4,11 @@ Checked on 31 December 2026. Read the current release notes of your chain before
 
 | Family | Chain | Traps |
 | --- | --- | --- |
-| nRF52, nRF53, nRF91 | Immutable first stage, MCUboot, or both | The first stage can't be updated. A default build leaves the debug port open, and newer revisions need both the configuration word and firmware to close it [APProtect]. On nRF5340 going back on the application core alone breaks the radio core [NRF53] |
+| nRF52, nRF53, nRF91 | Immutable first stage, MCUboot, or both | The first stage can't be updated. On newer revisions the debug port stays open only if both the configuration word and the firmware open it, and a default build does. Lock the configuration word, and the secure port too [APProtect]. On nRF5340 going back on the application core alone breaks the radio core [NRF53] |
 | nRF54H20 | Nordic's secure firmware plus MCUboot | SUIT was shipped and then removed in SDK 3.1 [NRF54H] |
-| ESP32-S3 and relatives | ROM, signed second stage, program | An update over the air can't replace the bootloader [IDFBoot]. Rollback is off by default. The security counter has 16 steps on the S3 [IDFOTA]. Revoke key slots that you don't use [IDFSB]. With signed updates, asking for the last invalid slot or whether a rollback is possible checks a whole image [IDFOps]. On the main task with its default stack of 3,584 bytes the first of them overflowed in our emulator run, after each restart |
-| RP2350 | The boot ROM checks signatures, has two slots and a trial start | The trial must call back within 16.7 s. Steppings A2 to A4 differ in boot errata: read the stepping [RP2350] |
-| STM32 F4, G4, L4 class | Your own bootloader or MCUboot | The highest readout protection is permanent and also ends failure analysis [RM0440]. An interrupted write can leave a double error, and reading that word raises a fault |
+| ESP32-S3 and relatives | ROM, signed second stage, program | The usual program update doesn't replace the bootloader [IDFBoot]. Rollback is off by default. The security counter has 16 steps on the S3 [IDFOTA]. Revoke key slots that you don't use [IDFSB]. With signed updates, asking for the last invalid slot or whether a rollback is possible checks a whole image [IDFOps]. On the main task with its default stack of 3,584 bytes the first of them overflowed in our emulator run, after each restart |
+| RP2350 | The boot ROM checks signatures, has two slots and a trial start | The trial must call back within 16.7 s, unless the program reloads the watchdog. Steppings A2 to A4 differ in boot errata: read the stepping [RP2350] |
+| STM32 F4, G4, L4 class | Your own bootloader or MCUboot | The highest readout protection is permanent and also ends failure analysis [RM0440]. On parts whose flash has error correction (G4, L4), an interrupted write can leave a double error, and reading that word raises a fault |
 | STM32H5 | ST's or your own immutable root, chosen by product state | Going back a state erases memory [RM0481] |
 | Armv8-M in general | Trusted Firmware-M with MCUboot | Follow its long-term branch [TFM] |
 
@@ -19,13 +19,13 @@ We haven't examined the chains of NXP, TI, Microchip, Infineon and Renesas.
 - The signature type and key file. Unset means the public example key.
 - Swap or overwrite. Refusing older versions in software works only in overwrite mode. [MCUbootDesign]
 - `CONFIG_BOOT_MAX_IMG_SECTORS`, when a slot is in external flash.
-- Its version. 2.5 fixed lost undos after repeated power cuts and flash errors that only a debug build noticed. [MCUbootNotes] Chip makers ship their own copy, which can lag behind its version number. Look for the fix you need in the source that you build.
+- Its version. 2.5.1 fixed lost undos after repeated power cuts and flash errors that only a debug build noticed, and 2.5.2 another damaged undo on memory without erase: take 2.5.2 or later. [MCUbootNotes] Chip makers ship their own copy, which can lag behind its version number. Look for the fix you need in the source that you build.
 
 ## Watch
 
 | Development | Today | Act when |
 | --- | --- | --- |
-| SUIT manifests | RFC 9019 and 9124 are published. The manifest itself is still a draft [SUIT] | It is an RFC and your chip maker ships it |
+| SUIT manifests | RFC 9019 and 9124 are published. The manifest itself waits at the RFC editor [SUIT] | It is an RFC and your chip maker ships it |
 | Post-quantum signatures | A key check in ROM can't be changed later. Makers differ on the scheme | A customer or market asks. For ten years of life, keep room for a larger signature |
 | Zephyr 4.6 long-term release | Planned for April 2027 | Released: compare its support period with your product's |
 

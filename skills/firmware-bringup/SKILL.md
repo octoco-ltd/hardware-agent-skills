@@ -34,12 +34,12 @@ Give each constant its document, page and the words that support it:
 #define T_START   0x20   /* [open: start-up time after a soft reset] */
 ```
 
-`python3 scripts/sources.py sources.json driver.c` ([script](scripts/sources.py)) lists each value without a source and opens each PDF at the page to see whether the words are there. Run it on drivers and board setup, not on the application. It can't judge whether the words support the value: read the sentence and its condition yourself. It doesn't see numbers passed to functions, such as a pin's alternate function.
+`python3 scripts/sources.py sources.json driver.c` ([script](scripts/sources.py)) lists each value without a source and opens each PDF at the page, as the viewer counts it, to see whether the words stand there together. Run it on drivers and board setup, not on the application. It can't judge whether the words support the value: read the sentence and its condition yourself. It doesn't see numbers passed to functions, such as a pin's alternate function, nor enums, fields of a C initialiser (`.speed = 400000`) and decimal tables over several lines.
 
 A document that you only read through SheetsData gets `"read"` instead of `"pdf"` in `sources.json`. Its pages are counted apart, because nobody opened them here. Keep `open` values in the report until a document or a measurement closes them.
 
 - Write reset value plus your change. Reserved bits keep the value that the manual gives, which is not always zero.
-- Status flags that clear by writing 0 or 1: write one whole constant. Reading, changing and writing back loses a flag that the hardware sets in between. [RM0440]
+- Status flags that clear by writing 0 or 1: write one whole constant. Reading, changing and writing back loses a flag that the hardware sets in between. [RM0440] If the register also holds settings, write those as they are, and every other flag at the value that doesn't clear it.
 - A fault register can hold an old fault until it is read, and several bits together can be one code. Read as the datasheet says, decide from one copy, and never merge two reads. On one charger the second read shows the present state, and `01` and `10` merged would name a third fault. [BQ25895]
 - Never carry a constant to another family because the peripheral has the same name.
 

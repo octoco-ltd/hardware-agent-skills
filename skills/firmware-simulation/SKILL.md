@@ -5,7 +5,7 @@ description: "Test microcontroller firmware without the board, or together with 
 
 # Make the firmware's tests fail before you believe them
 
-A simulator runs firmware against somebody's model of the chip. The model can be wrong or missing where the firmware is wrong too, and the test passes. In [our runs](SIMULATORS.md#what-they-got-wrong) one simulator accepted firmware that never started its clock, and another reported a sensor that was not connected. In a study of 598 tasks, accepting firmware because it compiled or passed its own serial self-check let through 25–39% of the broken programs. [EmbedGym]
+A simulator runs firmware against somebody's model of the chip. The model can be wrong or missing where the firmware is wrong too, and the test passes. In [our runs](SIMULATORS.md#what-they-got-wrong) one simulator accepted firmware that never started its clock, and another reported a sensor that was not connected. In a study of 598 tasks, 25–39% of the programs that were accepted because they compiled or passed their own serial self-check were broken. [EmbedGym]
 
 So a result needs three things beside "passed": the layer it came from, the faults that the tests noticed, and what the simulator did not have.
 
@@ -67,7 +67,7 @@ Give one row for each claim: what holds and within which limits, the layer and t
 - `examples/regulator/check.sh` builds it, runs [six tests](examples/regulator/regulator.robot) and lists what Renode lacks. It should end with exit code 0.
 - `python3 scripts/faults.py examples/regulator/faults.json` should notice all [eight faults](examples/regulator/faults.json) in about two minutes.
 
-The first version of these tests passed too, and missed three of the eight: a control step that took too long, ten times the gain, and a sum without a limit, which later drove the output to 9.9 V. The log showed a slip as well: the clock setup clears a reserved bit that the manual wants kept. ST's own driver does the same, so note it and go on. When the supply returns from 3 V to 12 V the good version still peaks near 11 V, because a 10 kHz loop can't react in time. A real board needs a limit in hardware.
+The first version of these tests passed too, and missed three of the eight: a control step that took too long, ten times the gain, and a sum without a limit, which later drove the output to 9.9 V. The log showed a slip as well: the clock setup cleared a reserved bit that the manual wants kept. The example now keeps it. When the supply returns from 3 V to 12 V the good version still peaks near 11 V, because a 10 kHz loop can't react in time. A real board needs a limit in hardware.
 
 ## Part evidence
 

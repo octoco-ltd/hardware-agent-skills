@@ -13,14 +13,20 @@ faults.json, with paths relative to the file:
         "find": "kp * error", "replace": "-kp * error"},
        {"name": "PLL never started", "build": "make CFLAGS=-DNO_PLL"}]}
 
+A test that builds the firmware itself has to end with exit code 125 when the build fails, or a fault
+that doesn't compile would look like one that was noticed. 126 and 127, a command that can't be
+run, count the same.
+
 Exit code 0: every fault was noticed. 1: at least one was not. 2: the plan can't be used, for
-example because the tests fail without a fault or a faulty version doesn't build.
+example because the tests fail without a fault or a faulty version doesn't build. Read how each
+fault was noticed: a fault that only makes the tests slow runs out of time too.
 """
 
 import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -28,6 +34,7 @@ import sys
 import tempfile
 
 KEYS = {"name", "file", "find", "replace", "build", "test"}
+NOT_RUN = {125, 126, 127}
 
 
 class PlanError(Exception):
@@ -97,7 +104,10 @@ def attempt(plan, project, fault):
             code, said = run(build, folder, seconds)
             if code != 0:
                 raise PlanError(f"{fault['name']}: doesn't build\n{said}")
-        return run(fault.get("test", plan["test"]), folder, seconds)
+        code, said = run(fault.get("test", plan["test"]), folder, seconds)
+        if code in NOT_RUN:
+            raise PlanError(f"{fault['name']}: the test could not run, exit code {code}\n{said}")
+        return code, said
 
 
 def main():
@@ -106,6 +116,8 @@ def main():
     )
     parser.add_argument("plan", type=Path)
     args = parser.parse_args()
+    # Ended by "timeout" or a CI job, it still stops the simulator and removes its copy.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(128 + signal.SIGTERM))
     try:
         plan = read_plan(args.plan)
         project = (args.plan.parent / plan.get("project", ".")).resolve()
@@ -113,16 +125,20 @@ def main():
         if code != 0:
             raise PlanError(f"the tests don't pass without a fault\n{said}")
         print("passes   no fault")
-        missed = 0
+        missed = slow = 0
         for fault in plan["faults"]:
-            code, _ = attempt(plan, project, fault)
+            code, said = attempt(plan, project, fault)
             missed += code == 0
-            verdict = {0: "MISSED", None: "noticed"}.get(code, "noticed")
-            print(f"{verdict:8} {fault['name']}{' (ran out of time)' if code is None else ''}")
+            slow += code is None
+            how = "ran out of time" if code is None else f"exit code {code}"
+            telling = [line.strip() for line in said.splitlines() if re.search(r"[^\W_]{2}", line)]
+            last = telling[-1][:100] if telling else "no output"
+            print(f"{'noticed' if code != 0 else 'MISSED':8} {fault['name']} ({how}: {last})", flush=True)
     except (PlanError, OSError, ValueError) as error:
         print(f"no result: {error}", file=sys.stderr)
         return 2
-    print(f"{len(plan['faults']) - missed} of {len(plan['faults'])} faults noticed")
+    late = f", {slow} of them only because the time ran out" if slow else ""
+    print(f"{len(plan['faults']) - missed} of {len(plan['faults'])} faults noticed{late}")
     return 1 if missed else 0
 
 

@@ -56,6 +56,26 @@ class SourcesTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("doesn't say", result.stdout)
 
+    def test_words_that_only_look_like_the_page(self):
+        for tag, says in (('[DS p.3 "0 ms"]', "doesn't say"), ('[DS p.3 "=>"]', "too short"),
+                          ('[DS p.2 "20h reset"]', "not together"),
+                          ('[DS p.2 "0h) reset"]', "doesn't say"),
+                          ('[DS p.3 "Start-up time 5"]', "doesn't say"),
+                          ('[DS p.2 "rate reset"]', "not together")):
+            with self.subTest(tag=tag):
+                result = self.check(f"#define CTRL1 0x20 /* {tag} */\n")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn(says, result.stdout)
+
+    def test_spacing_does_not_matter(self):
+        result = self.check('#define WAIT 50 /* [DS p.3 "time 50ms"] */\n')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_source_that_can_not_be_read(self):
+        result = self.check('/* [DS p.2 "CTRL1"] */\n#define A 0x20 /* [DS p.2 CTRL1] */\n')
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("driver.c:2: this source can't be read", result.stdout)
+
     def test_value_without_source(self):
         for code in ("#define CTRL1 0x20", "reg |= 1u << 7;", "static const int WAIT_MS = 50;",
                      "write(dev, 0x20, 0x07);", "const WAIT_MS: u32 = 50;",

@@ -9,7 +9,8 @@ missing registers by peripheral. What is listed was not tested, whatever the tes
 Renode starts a new file for every "logFile" and numbers the older ones: name them all.
 
 Exit code 0: nothing is missing except what --known names, after somebody looked at it.
-1: something else is missing. 2: the file is no log of a run.
+1: something else is missing, or a line that looks like it and that this script can't read.
+2: one of the files is no log of a run.
 """
 
 import argparse
@@ -35,11 +36,17 @@ MISSING = (
         r"(?P<where>0x[0-9A-Fa-f]+)"
     ),
     re.compile(
-        r"^(?P<where>[\w.-]+): unimplemented device (?P<what>read|write) +"
+        r"^(?P<where>[\w.\[\]-]+): unimplemented device (?P<what>read|write) +"
         r"\(size \d+, offset (?P<bits>0x[0-9a-f]+)"
     ),
     re.compile(r"^Invalid (?P<what>read|write) at addr (?P<where>0x[0-9A-Fa-f]+)"),
+    re.compile(
+        r"^(?P<where>\w+?)_(?P<what>read|write)\w*: Bad offset (?P<bits>0x[0-9A-Fa-f]+)", re.I
+    ),
 )
+# Both have more wordings than these. A line with one of these words is listed as it stands.
+SUSPECT = re.compile(r"unhandled|unimplemented|unsupported|not implemented|not supported|bad offset", re.I)
+SPEAKER = re.compile(r"^(?:\[[^\]]*\] +\[\w+\] )?(?:[\w.-]+/)?(?P<where>[\w.\[\]-]+): *(?P<what>.*)")
 
 
 def missing(lines):
@@ -51,6 +58,10 @@ def missing(lines):
                 bits = match.groupdict().get("bits") or ""
                 found[match["where"], match["what"].lower(), bits.strip().rstrip(".")] += 1
                 break
+        else:
+            if SUSPECT.search(line):
+                said = SPEAKER.search(line)
+                found[(said["where"], said["what"].strip(), "") if said else ("?", line.strip(), "")] += 1
     return found
 
 
@@ -62,15 +73,18 @@ def main():
     parser.add_argument("--known", action="append", default=[], metavar="PERIPHERAL",
                         help="looked at, and not part of what is tested; may be repeated")
     args = parser.parse_args()
-    try:
-        text = "\n".join(log.read_text(encoding="utf-8", errors="replace") for log in args.log)
-    except OSError as error:
-        print(error, file=sys.stderr)
-        return 2
-    found = missing(text.splitlines())
-    if not found and not RENODE.search(text):
-        print("no result: neither a Renode log nor missing devices of QEMU", file=sys.stderr)
-        return 2
+    found = Counter()
+    for log in args.log:
+        try:
+            text = log.read_text(encoding="utf-8", errors="replace")
+        except OSError as error:
+            print(error, file=sys.stderr)
+            return 2
+        lacks = missing(text.splitlines())
+        if not lacks and not RENODE.search(text):
+            print(f"no result: {log} is neither a Renode log nor missing devices of QEMU", file=sys.stderr)
+            return 2
+        found += lacks
     new = 0
     for (where, what, bits), times in sorted(found.items()):
         known = where in args.known

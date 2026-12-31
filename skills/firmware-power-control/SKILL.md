@@ -27,7 +27,7 @@ If a state isn't safe without firmware, the answer is a change to the board. Say
 
 ## 3. Plan for the debugger
 
-On many chips the PWM timer runs on while the core is halted, with the last duty and no loop. [RM0440] Set the timer's freeze bit before the outputs are enabled, know which level the pins take then, and keep the hardware limit. Tell whoever tests the board: no breakpoint in the loop at full voltage.
+On many chips the PWM timer runs on while the core is halted, with the last duty and no loop. [RM0440] Where freezing the timer also switches its outputs off (TIM1, TIM8 and TIM20 on an STM32G4), set the freeze bit before the outputs are enabled. Where it only stops the counter (TIM2 to TIM5 there), a pin keeps its last level, which can be fully on: cut the driver's enable instead. Keep the hardware limit in both cases. Tell whoever tests the board: no breakpoint in the loop at full voltage.
 
 ## 4. Sample and control
 
@@ -73,8 +73,8 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 
 ## Sources
 
-- [AN4277] ST AN4277 Rev 10, pp. 5, 9 and 19, break inputs, their sources and filters, and the example of two break reactions for a motor.
-- [RM0440] ST RM0440 Rev 9, p. 1271 off-state and lock bits, p. 2112 timer behaviour while the core is halted. Example family.
+- [AN4277] ST AN4277 Rev 10, pp. 4, 5, 9 and 19, break inputs, their sources and filters, and the example of two break reactions for a motor.
+- [RM0440] ST RM0440 Rev 9, p. 1271 off-state and lock bits, p. 2112 timer behaviour while the core is halted, pp. 1233–1234 and §30.4.27 which timers switch their outputs off then. Example family.
 - [SLVA714] TI SLVA714D, p. 15, dead time.
 - [TPS2553] TI TPS2553 datasheet, section 8.5.1 p. 16 and table 9-2 p. 20, spread of the current limit, section 8.3.3 p. 15, latch-off versions. Example part.
 - [ESP32S3] Espressif ESP32-S3 datasheet v2.2, Table 2-2 pp. 18–19, glitches at power-up. Example chip.
