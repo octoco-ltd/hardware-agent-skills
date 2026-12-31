@@ -4,6 +4,16 @@
 
 ### Added
 
+- Six firmware skills: architecture, bring-up, low power, power control, updates and simulation. They hold decisions, traps with sources, and the points at which a person decides.
+
+- A check that every register value in a driver names a document and page, and that the page holds the quoted words.
+
+- A fault runner that breaks firmware on purpose and lists the faults that its tests miss, and a log reader that lists hardware missing from Renode or QEMU.
+
+- A regulator that runs as real STM32F405 firmware against a simulated circuit, with six tests and eight faults.
+
+- A table of what free simulators got wrong in our runs, and a list of projects to check again every three months.
+
 - An assembly population check that finds references missing from both the machine BOM and placement CSV by reading the KiCad board independently.
 
 - A KiCad check of straight wires joining parallel boards. It checks registered pad centres and net pairs, screens for open plated holes and reports fit margins with optional tilt.
