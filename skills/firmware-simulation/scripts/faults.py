@@ -1,7 +1,8 @@
 """Break firmware on purpose and see whether its tests notice.
 
-Copies the project, checks that the tests pass, then applies one fault at a time, builds and
-runs the tests again. A fault that the tests don't notice is a hole in the tests.
+Copies the project, checks that its tests pass, also those that belong to a single fault, then
+applies one fault at a time, builds and runs its test again. A fault that the tests don't notice
+is a hole in the tests.
 
     python3 faults.py faults.json
 
@@ -121,9 +122,13 @@ def main():
     try:
         plan = read_plan(args.plan)
         project = (args.plan.parent / plan.get("project", ".")).resolve()
-        code, said = attempt(plan, project, {"name": "no fault"})
-        if code != 0:
-            raise PlanError(f"the tests don't pass without a fault\n{said}")
+        # A test that fails anyway would seem to notice every fault. Where a fault changes no file,
+        # its own test is what's wrong with it.
+        own = [fault["test"] for fault in plan["faults"] if "file" in fault and "test" in fault]
+        for test in dict.fromkeys([plan["test"], *own]):
+            code, said = attempt(plan, project, {"name": "no fault", "test": test})
+            if code != 0:
+                raise PlanError(f"the tests don't pass without a fault: {test}\n{said}")
         print("passes   no fault")
         missed = slow = 0
         for fault in plan["faults"]:
