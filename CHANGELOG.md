@@ -16,6 +16,8 @@
 
 - A table of what free simulators got wrong in our runs, and a list of projects to check again every three months.
 
+- A calculation of the voltage that a routed board's copper loses between a supply and a load, with the current through each via and track and the change that helps most.
+
 - An assembly population check that finds references missing from both the machine BOM and placement CSV by reading the KiCad board independently.
 
 - A KiCad check of straight wires joining parallel boards. It checks registered pad centres and net pairs, screens for open plated holes and reports fit margins with optional tilt.

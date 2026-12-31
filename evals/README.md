@@ -22,7 +22,11 @@ Six firmware skills were tried on twelve customer requests, two each. Every requ
 
 Two additional [prompts](prompts/pcb-routing) tested the [routing skill](../skills/pcb-routing/SKILL.md). Two independent runs produced [baseline](baseline/pcb-routing.md) and [assisted answers](with/pcb-routing.md). A separate reviewer scored both 2/2 against the [expected outcomes](expected/pcb-routing.md) and checked the KiCad, TI and Analog Devices guidance. Both runs held release and correctly distinguished skew from uncoupled length. The assisted response included deliberate rule failures and an explicit-name copper check. The reviewer suggested specifying hard minimum and maximum settings and the scope of multi-pair skew rules. The skill now includes both. No pass-rate improvement follows from these examples.
 
-The [pair tests](../tests/test_pair.py) use synthetic tracks with unequal lengths, reversed directions, diagonal segments, partial overlaps, layer changes and invalid inputs. A supplied production stack and physical validation remain necessary for release.
+### Copper voltage, 31 December 2026
+
+**Question.** What does a fan at the far end of a two-layer board get, how much does the copper take, and what should change first? This is the third [prompt](prompts/pcb-routing), with a saved KiCad board.
+
+**Expected and observed.** The [baseline](baseline/pcb-routing.md#3) wrote its own finite-element script and found 78 mV. The [assisted run](with/pcb-routing.md#3) followed [COPPER.md](../skills/pcb-routing/COPPER.md), cloned and built the solver in 3.5 seconds and found 83 mV. An independent reviewer, who saw both answers without knowing which was which, passed both on the core of the question ([expected outcome](expected/pcb-routing.md#3)), so there is no difference in the pass rate. They preferred the assisted one: it names the single track that was asked for, and it alone reports that a 4 A fuse and a 5 A diode carry 6 A and that the diode's datasheet allows twice the drop in the question. It didn't say how much the model of the soldered pins and pads moves the total, which the baseline did. Neither noticed that the board's own fields promise 1.5 A for the fan and 2 A for the 5 V output. The page now asks for both.
 
 ### Reversible receptacle geometry
 
