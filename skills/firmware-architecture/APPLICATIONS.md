@@ -24,7 +24,7 @@ Starting points are judgement, to be checked against [the table of activities](S
 4. For every pin: strap, state in reset, glitch at power-up, state in sleep, wake-up, conflicts, errata.
 5. Power stage and transmitter off without firmware.
 6. Crystal: load, gain margin, start-up time.
-7. Pads for debug, reset and boot that can be reached, and a plan to lock them.
+7. Pads for debug, reset and boot that can be reached, on at least one unit also after the last board, battery or cover is on. A plan to lock them, for the release build only.
 8. Test points for supply current, two spare pins and the buses.
 9. Reset or supply switch for each external part that can hang.
 10. An independent watchdog if a hang can hurt.

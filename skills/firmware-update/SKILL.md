@@ -62,6 +62,15 @@ Generate them away from the build machine and repository, and let the pipeline a
 
 For products with digital elements in the EU, the Cyber Resilience Act has required reports of exploited vulnerabilities and of severe security incidents since 11 September 2026: a first warning within 24 hours. The other duties apply from 11 December 2027. They include security updates for the support period, at least five years unless the product's expected use is shorter. [CRA14] [CRA13] So the slot size and the keys must last that long. Name the open legal questions and leave the verdict to a person.
 
+## Lock nothing while the program still changes
+
+A lock that comes too early turns a mistake into a dead unit.
+
+- No fuse, protection word or debug lock in a development build, not as a suggestion in a build guide either. Only the release build, or the factory step after it, sets them, behind a switch that is off by default. A unit doesn't ship until the lock has been read back on it.
+- Test that the other builds set none: run each from reset in a processor model or on a board, and fail on any write that sets a fuse, a protection word or a lock. Opening the port can take such a write too, so look at the value.
+- Keep one unit that a cable always reaches, also once boards are stacked, cases glued or potting is poured. Check that the debug pads stay free after the last soldering step.
+- A write lock that ends at the next reset is useful at once, for the bootloader's own flash. Show that a cable still erases and programs the unit with it on.
+
 ## Stop for a person
 
 Burning fuses, locking the debug port, writing production keys, raising a rollback counter and publishing a release can't be undone. Prepare the exact command, say what it ends, try it on a unit that may be lost, and wait for a clear yes. First settle how returned units will be examined. Some locks end recovery as well: an nRF with both the debug port and the erase command locked can't be opened again. [APProtect]

@@ -4,7 +4,7 @@ Checked on 31 December 2026. Read the current release notes of your chain before
 
 | Family | Chain | Traps |
 | --- | --- | --- |
-| nRF52, nRF53, nRF91 | Immutable first stage, MCUboot, or both | The first stage can't be updated. On newer revisions the debug port stays open only if both the configuration word and the firmware open it, and a default build does. Lock the configuration word, and the secure port too [APProtect]. On nRF5340 going back on the application core alone breaks the radio core [NRF53] |
+| nRF52, nRF53, nRF91 | Immutable first stage, MCUboot, or both | The first stage can't be updated. On newer revisions the debug port stays open only if both the configuration word and the firmware open it, and a default build does. Lock the configuration word, and the secure port too [APProtect]. On nRF5340 going back on the application core alone breaks the radio core [NRF53]. There a region of flash that the program locks is open again after a reset, and that lock isn't among the things that block the program's own erase-all command. Only `APPROTECT`, `SECUREAPPROTECT` or `ERASEPROTECT` in the configuration memory do. Until one is set, a faulty program can wipe a locked bootloader. `ERASEPROTECT` also ends erasing by cable [PS5340] |
 | nRF54H20 | Nordic's secure firmware plus MCUboot | SUIT was shipped and then removed in SDK 3.1 [NRF54H] |
 | ESP32-S3 and relatives | ROM, signed second stage, program | The usual program update doesn't replace the bootloader [IDFBoot]. Rollback is off by default. The security counter has 16 steps on the S3 [IDFOTA]. Revoke key slots that you don't use [IDFSB]. With signed updates, asking for the last invalid slot or whether a rollback is possible checks a whole image [IDFOps]. On the main task with its default stack of 3,584 bytes the first of them overflowed in our emulator run, after each restart |
 | RP2350 | The boot ROM checks signatures, has two slots and a trial start | The trial must call back within 16.7 s, unless the program reloads the watchdog. Steppings A2 to A4 differ in boot errata: read the stepping [RP2350] |
@@ -33,6 +33,7 @@ We haven't examined the chains of NXP, TI, Microchip, Infineon and Renesas.
 
 - [APProtect] Nordic, access port protection.
 - [NRF53] Nordic, updating both images of an nRF5340 together.
+- [PS5340] Nordic nRF5340 product specification, 829-page edition, p. 335 erase all and Table 102, pp. 610 and 611 region lock. Read, not tried on a chip.
 - [NRF54H] Nordic, migration to SDK 3.1 for nRF54H20.
 - [IDFBoot] ESP-IDF bootloader.
 - [IDFOTA] ESP-IDF over-the-air updates.
