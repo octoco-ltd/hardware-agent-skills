@@ -1,6 +1,6 @@
 # Hardware agent skills
 
-Use these [Agent Skills](https://agentskills.io/specification) to review a board, size a battery or check whether a case will fit. Each skill lists the inputs to bring, the calculations or inspections to perform and the primary sources to check. Use [SheetsData](https://sheetsdata.com) for component evidence.
+Use these [Agent Skills](https://agentskills.io/specification) to review a board, size a battery, check whether a case will fit, or write and test the firmware. Each skill lists the inputs to bring, the calculations or inspections to perform and the primary sources to check. Use [SheetsData](https://sheetsdata.com) for component evidence.
 
 ## Choose a skill
 
@@ -15,6 +15,12 @@ Use these [Agent Skills](https://agentskills.io/specification) to review a board
 | [Microphone port](skills/microphone-port/SKILL.md) | Port section, package, vent and use position | Clipping and leakage checks, staged response tests |
 | [PCB routing](skills/pcb-routing/SKILL.md) | Fitted layout, interface requirements, manufacturing stack and copper | Placement, KiCad net classes, manual or automated routing, checks for omitted router targets, unpaired tracks, reversible connector paths, local supply detours, opposite-side zone coverage, return breaks, suppressed DRC findings and missing zone plots |
 | [PCB thermal review](skills/pcb-thermal-review/SKILL.md) | Dissipation, board construction and temperatures | Junction margin or sensor bias and a measurement plan |
+| [Firmware architecture](skills/firmware-architecture/SKILL.md) | What the device must do, with deadlines, the chip and its life in the field | Loop, queue, RTOS or Linux with the runner-up, worst-case budget, decisions before the board order, [starting points by application](skills/firmware-architecture/APPLICATIONS.md) |
+| [Firmware bring-up](skills/firmware-bringup/SKILL.md) | Exact part and stepping, schematic, datasheet, reference manual | Drivers and clock setup with a page for every register value, [checked against the PDF](skills/firmware-bringup/scripts/sources.py), and a proof on the hardware |
+| [Firmware low power](skills/firmware-low-power/SKILL.md) | Schematic, sleep plan, measured current | Budget by event, pin table for sleep, suspects that add up to the measurement |
+| [Firmware power control](skills/firmware-power-control/SKILL.md) | Power stage or charger, ratings, sensing | Safe state without firmware, hardware trip, charger defaults, first power-up steps |
+| [Firmware update](skills/firmware-update/SKILL.md) | Chip, flash, how units are reached, support period | Flash map, update pattern, power-cut tests, keys and locks, [boot chains by chip](skills/firmware-update/CHAINS.md) |
+| [Firmware simulation](skills/firmware-simulation/SKILL.md) | Source or binary, chip, circuit | [Which free simulator](skills/firmware-simulation/SIMULATORS.md), tests that were seen to fail, a list of what wasn't tested, [projects to watch](skills/firmware-simulation/WATCHLIST.md) |
 
 See the [KiCad and housing check](skills/enclosure-design/FIT.md) for an offline outline, port and antenna regression with a revision manifest. Its geometry dependencies install separately from the other skills.
 
@@ -42,7 +48,7 @@ cp -R skills/enclosure-design ~/.agents/skills/
 
 Start a session and select `$enclosure-design`. For project use, copy the folder into `.agents/skills/` at the project root.
 
-**Other agents** — Import the complete folder under `skills/` using the agent's skill loader. Keep `SKILL.md` at the top of the folder with any scripts alongside it. If the agent accepts instructions as files, attach the skill and supply the relevant drawings or measurements. The [battery calculator](skills/power-budget/scripts/budget.py) and [DC supply check](skills/power-budget/scripts/headroom.py) run with Python 3 and its standard library.
+**Other agents** — Import the complete folder under `skills/` using the agent's skill loader. Keep `SKILL.md` at the top of the folder with any scripts alongside it. If the agent accepts instructions as files, attach the skill and supply the relevant drawings or measurements. The [battery calculator](skills/power-budget/scripts/budget.py) and [DC supply check](skills/power-budget/scripts/headroom.py) run with Python 3 and its standard library. So do the firmware scripts, except that the source check also needs `pdftotext` from Poppler. The simulation example needs an Arm compiler and Renode.
 
 ## Connect SheetsData
 
