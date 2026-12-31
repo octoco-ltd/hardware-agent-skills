@@ -1,7 +1,7 @@
 """Break firmware on purpose and see whether its tests notice.
 
-Copies the project, checks that the tests pass, then applies one fault at a time, builds and
-runs the tests again. A fault that the tests don't notice is a hole in the tests.
+Copies the project, checks that its tests pass, then applies one fault at a time, builds and runs
+its test again. A fault that the tests don't notice is a hole in the tests.
 
     python3 faults.py faults.json
 
@@ -16,6 +16,10 @@ faults.json, with paths relative to the file:
 A test that builds the firmware itself has to end with exit code 125 when the build fails, or a fault
 that doesn't compile would look like one that was noticed. 126 and 127, a command that can't be
 run, count the same.
+
+A fault in a file may bring its own build or test. Those have to pass without the fault first, or
+they would seem to notice anything. A fault that is itself nothing but a build or a test can't be
+checked like that: run its command once with the fault taken out of it.
 
 Exit code 0: every fault was noticed. 1: at least one was not. 2: the plan can't be used, for
 example because the tests fail without a fault or a faulty version doesn't build. Read how each
@@ -74,6 +78,8 @@ def read_plan(path):
     for fault in faults:
         if extra := set(fault) - KEYS:
             raise PlanError(f"{fault['name']}: unknown {', '.join(sorted(extra))}")
+        if not all(isinstance(value, str) for value in fault.values()):
+            raise PlanError(f"{fault['name']}: everything about it has to be text")
         edits = [key in fault for key in ("file", "find", "replace")]
         if any(edits) and not all(edits):
             raise PlanError(f'{fault["name"]}: "file", "find" and "replace" belong together')
@@ -121,9 +127,14 @@ def main():
     try:
         plan = read_plan(args.plan)
         project = (args.plan.parent / plan.get("project", ".")).resolve()
-        code, said = attempt(plan, project, {"name": "no fault"})
-        if code != 0:
-            raise PlanError(f"the tests don't pass without a fault\n{said}")
+        # A test that fails anyway would seem to notice every fault. Where a fault changes no file,
+        # its own build or test is what's wrong with it.
+        usual = {"build": plan.get("build"), "test": plan["test"]}
+        ways = [usual, *({**usual, **fault} for fault in plan["faults"] if "file" in fault)]
+        for build, test in dict.fromkeys((way["build"], way["test"]) for way in ways):
+            code, said = attempt(plan, project, {"name": "no fault", "build": build, "test": test})
+            if code != 0:
+                raise PlanError(f"the tests don't pass without a fault: {test}\n{said}")
         print("passes   no fault")
         missed = slow = 0
         for fault in plan["faults"]:

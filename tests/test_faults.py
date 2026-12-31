@@ -41,6 +41,17 @@ class FaultsTest(unittest.TestCase):
         self.assertIn("MISSED   no limit", result.stdout)
         self.assertIn("0 of 1 faults noticed", result.stdout)
 
+    def test_a_fault_may_be_nothing_but_another_test(self):
+        result = self.run_plan({"name": "run without its settings", "test": "exit 1"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("noticed  run without its settings", result.stdout)
+
+    def test_a_fault_may_bring_its_own_build_and_test(self):
+        own = {"build": "cp product.py copy.py", "test": f"{TEST} && grep -q 10 copy.py"}
+        result = self.run_plan({**NO_LIMIT, **own}, NO_LIMIT | {"name": "again"}, build="true")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("2 of 2 faults noticed", result.stdout)
+
     def test_says_how_a_fault_was_noticed(self):
         self.assertIn("(exit code 1: AssertionError)", self.run_plan(NO_LIMIT).stdout)
 
@@ -79,6 +90,9 @@ class FaultsTest(unittest.TestCase):
         broken_build = {"name": "x", "build": "exit 3"}
         for faults, plan, message in (
             ([NO_LIMIT], {"test": "exit 1"}, "don't pass without a fault"),
+            ([{**NO_LIMIT, "test": "exit 1"}], {}, "don't pass without a fault: exit 1"),
+            ([{**NO_LIMIT, "build": "rm check.py"}], {}, "don't pass without a fault"),
+            ([{**NO_LIMIT, "test": [TEST]}], {}, "has to be text"),
             ([{**NO_LIMIT, "find": "absent"}], {}, "occurs 0 times"),
             ([{**NO_LIMIT, "find": "value"}], {}, "occurs 2 times"),
             ([{**NO_LIMIT, "file": "../product.py"}], {}, "no file"),
