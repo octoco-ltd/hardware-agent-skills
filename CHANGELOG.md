@@ -4,7 +4,7 @@
 
 ### Added
 
-- Firmware updates: lock nothing while the program still changes, test that a development build writes no configuration memory, and keep one unit that a cable always reaches.
+- Firmware updates: lock nothing while the program still changes, test that a development build sets no lock, and keep one unit that a cable always reaches.
 
 - Six firmware skills: architecture, bring-up, low power, power control, updates and simulation. They hold decisions, traps with sources, and the points at which a person decides.
 

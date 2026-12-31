@@ -66,8 +66,8 @@ For products with digital elements in the EU, the Cyber Resilience Act has requi
 
 A lock that comes too early turns a mistake into a dead unit.
 
-- No fuse, protection word or debug lock in a development build, not as a suggestion in a build guide either. The release build alone sets them, with a switch of its own that is off by default.
-- Test that the other builds write none: run the bootloader in a processor model or on a board, and fail on any write to configuration memory.
+- No fuse, protection word or debug lock in a development build, not as a suggestion in a build guide either. Only the release build, or the factory step after it, sets them, behind a switch that is off by default. A unit doesn't ship until the lock has been read back on it.
+- Test that the other builds set none: run each from reset in a processor model or on a board, and fail on any write that sets a fuse, a protection word or a lock. Opening the port can take such a write too, so look at the value.
 - Keep one unit that a cable always reaches, also once boards are stacked, cases glued or potting is poured. Check that the debug pads stay free after the last soldering step.
 - A write lock that ends at the next reset is useful at once, for the bootloader's own flash. Show that a cable still erases and programs the unit with it on.
 
