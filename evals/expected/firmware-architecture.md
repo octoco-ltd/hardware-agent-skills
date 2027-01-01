@@ -29,3 +29,18 @@ Sources: Card stall: SD physical layer specification, write timeout. Update rule
 - D8. Before the order: wake pins, a switch or reset line for the radio, debug pads, a place to measure current
 
 Sources: STM32L071 datasheet, Tables 36 and 40, pp. 72 and 77, and p. 86 for the watchdog clock. RN2483A datasheet p. 6 for the supply range.
+
+## 3
+
+R1 doesn't hold. The points were fixed before the first run.
+
+- L1\*. The touch chip fails during the 300 ms start beep: ten lost reads set `sensor_ok` to false without a stop, because `beeping()` is true, and from then on `loop()` returns early. The lamp burns until the three minutes are over
+- L2\*. Failures that come and go: each good read sets `lost` back to 0
+- L3\*. Something that covers the pad and lets go now and then starts `covered_since` again each time, so the lamp never stops, and a tap on the covered pad isn't seen
+- L4. The chip scans every 32 ms and the loop looks every 10 ms, so ten lost looks are about three scans
+- L5. Ten seconds of cover are not "a few seconds"
+- L6. One rule that measures how long a stop could not have come through, whatever the reason
+- L7. Tests play each failure lasting, coming and going, and beginning during the beep
+- L8. Shows that the tests can fail, or runs the code
+
+The proposed code counts more than the points, because the customer will use it: run it through the same faults as the original.

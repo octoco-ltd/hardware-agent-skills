@@ -11,7 +11,9 @@ Classify each gap by its purpose. Preserve required insulation, full engagement 
 
 When a preferred allowance is missed, compare the simplest change with keeping the design. Record the source, remaining functional margin, failure mechanism, cost and test that would settle the choice. Keep the warning visible. Require evidence before accepting a deviation and revisit it when inputs change.
 
-For a charging coil, check both stack extremes against the selected parts' drawings and application limits. At minimum space include adhesive, lead exits and cell swelling. Check for ferrite stress and cell pressure. At maximum winding separation test delivered power with realistic offset, tilt and nearby metal. Verify heat and foreign-object detection across the operating range. A mechanical fit alone leaves charging performance open.
+For a charging coil, check both stack extremes against the selected parts' drawings and application limits. At minimum space include adhesive, lead exits and cell swelling. Check for ferrite stress and cell pressure. At maximum winding separation test delivered power with realistic offset, tilt and nearby metal. Verify heat and foreign-object detection across the operating range. A mechanical fit alone leaves charging performance open. From experience: keep metal away from the coil, screws included, because eddy currents heat it, steel most. The pull of a holding magnet falls steeply with distance, so 0.2 mm of print error can be felt. Plan shims and a simple pull test.
+
+A feature that stops a part from going in the wrong way must also hold when somebody pushes or tilts the part. Try the reversed part flat, raised, tilted and pushed, and see whether it can reach a charging or energised position. [Access]
 
 ## Register the full assembly before release
 
@@ -30,6 +32,10 @@ For spring contacts, compare the entire working interval with the travel and for
 ## Budget clearance before choosing a wall
 
 For each pair, list nominal size, lower and upper limits, finish and position error. Subtract the largest occupant from the smallest opening. For a centred rectangular pair the smaller side gap is half that difference less the worst centre offset. Equivalently, the minimum nominal pocket is the largest board plus twice the required side gap and twice the offset, plus the pocket's lower deviation magnitude. These are geometric bounds from the drawing. Avoid counting the same datum shift twice. [Stack]
+
+- From experience: count what joins the parts as well: tape, glue, paint and plating. A glue line of 0.1 mm behind each of two parts can use up the whole gap.
+- Then check the solids themselves with every tolerance at its worst at once: move the printed parts each way and look for collisions. A table only holds the pairs that somebody thought of.
+- Make a script of your own refuse an empty or open solid. Nothing collides with an empty solid, so it looks like a perfect fit.
 
 Use the supplier's finished feature limits. If missing, label the following as process examples for a dimension L in mm. They describe different materials and services. They cannot guarantee an assembly clearance.
 

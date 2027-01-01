@@ -37,6 +37,8 @@ Route the constrained loops, pair escapes and shared clock corridors first. Use 
 
 For a custom search, enforce every hard exclusion at real trace width, via annulus and clearance. Test an illegal diagonal corner and same-net via in a reserved area. Let congestion history discourage repeatedly contested paths. Include bend, barrel, layer, detour and return costs. Route pairs together or reserve and lock a reviewed pair. A scalar via penalty cannot guarantee electrical performance. PathFinder motivates the congestion heuristic in a different routing domain. Validate any adaptation on actual boards. [Router] [Pairs]
 
+Two KiCad calls give wrong answers in silence to a script that places or checks parts. See [the traps and how to avoid them](SCRIPTING.md).
+
 Compare at least two plausible settings or orders against a manual or locked critical path. Keep the design, process and time budget comparable. Record solver version, input hashes, cost weights, seed, order, grid, locks, iterations and termination reason. Where the stack and product constraints permit, try two layers first and four after placement retries. Explain any escalation using the same electrical criteria. Separate solver exhaustion from evidence of infeasibility.
 
 Before the search, record the expected pins and track limits independently of the solver. [Compare saved routes to the plan](ROUTES.md). A zero conflict count on an empty or partial target list gives no coverage. Some custom solvers build the next pass from successful routes and silently drop failed nets. Carry every failed or skipped target forward until it is independently resolved. Reconcile all expected endpoints and run native DRC with schematic parity on the saved result.
