@@ -7,6 +7,8 @@ description: "Design or review a small PCB case from board and part drawings. Us
 
 Start with a section through the tightest interface. Record units, board revision, datums, locating features, outline and hole limits, component heights on both faces and the mating plug envelope. Draw the plug and cable during insertion as well as when seated. State which dimensions came from drawings, quotes or assumptions. [Snap] [Access]
 
+Question each part before fitting it: what does the product lose without this screw, rib, seal or insert, and can a neighbour do its job? A part that is gone needs no tolerance. Then study only the gaps that decide something, and print the case early. A print in the hand ends most questions sooner than another sweep.
+
 Classify each gap by its purpose. Preserve required insulation, full engagement and damage-free travel. A suggested assembly allowance needs a process basis. A narrow reveal is a styling preference unless specified. For a hand-inserted plug, sweep the approach angles users can reach together with locator play. For a guided plug, check misalignment before the guides engage and the smaller range they enforce afterwards. If a corner catches, compare a local lead-in with a wider opening. Verify the remaining wall and repeat insertion with limiting parts before accepting less margin. [Access] [Stack]
 
 When a preferred allowance is missed, compare the simplest change with keeping the design. Record the source, remaining functional margin, failure mechanism, cost and test that would settle the choice. Keep the warning visible. Require evidence before accepting a deviation and revisit it when inputs change.

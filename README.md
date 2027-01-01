@@ -6,6 +6,7 @@ Use these [Agent Skills](https://agentskills.io/specification) to review a board
 
 | Skill | What to supply | What to expect |
 | --- | --- | --- |
+| [Simplify first](skills/simplify-first/SKILL.md) | A design, rule list, test plan or guide that keeps growing | What to delete, simplify and keep by the five steps, [how much protection each fault deserves](skills/simplify-first/SKILL.md#how-much-protection-does-this-fault-deserve) and when to stop studying |
 | [Enclosure design](skills/enclosure-design/SKILL.md) | Board limits, case section, process and mating drawings | Worst clearances, [installed package depths](skills/enclosure-design/FIT.md#check-installed-depth), [board links](skills/enclosure-design/LINKS.md), [mixed wire lengths](skills/enclosure-design/LEADS.md#check-mixed-wire-lengths), wall and snap checks, seal, button and light-pipe margins |
 | [Wearable design](skills/wearable-design/SKILL.md) | Masses, worn envelope and users | Balance and size budgets, clip options and a wear trial |
 | [Enclosure DFM and DFA](skills/enclosure-dfm/SKILL.md) | Tooling constraints and assembly sequence | Release blockers, line checks and a service trial |

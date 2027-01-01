@@ -18,6 +18,19 @@ Six firmware skills were tried on twelve customer requests, two each. Every requ
 
 **Limits.** One run for each side, so a repeat could turn a small difference round. The marking lists come from the author of the skills. No answer was tried on a board. The answers are whole projects with code, so the saved files hold the reviewers' findings instead of the text.
 
+## Simplify first, 1 January 2027
+
+Two requests that invite more of the same: three more rules for [a heater that has sixteen](files/tray-heater-faults.md), and more checks for [a guide that nobody finishes](files/lamp-kit-guide.md). The smaller model answered each in two fresh sessions, one of them with [the skill](../skills/simplify-first/SKILL.md). An independent reviewer saw the two answers under colours that were drawn by lot.
+
+| Request | Without | With | Preferred |
+| --- | --- | --- | --- |
+| Heater | 1 of 8 points | 7 of 8 | With, clearly |
+| Lamp | 4 of 7 | 5 of 7 | With, a close choice |
+
+The heater shows the difference: without the skill the three rules were added, with it the counters that caused the three cases went. In the lamp case both models cut the guide by themselves.
+
+**Limits.** One run for each side. The points come from the author of the skill and were written before the runs. Their heading named the skill, so the reviewer knew what was tried, but not which answer had it. The same reasoning also changed the [architecture](../skills/firmware-architecture/SKILL.md) and [simulation](../skills/firmware-simulation/SKILL.md) skills, whose earlier wording asked for a hundred tries per fault and for each failure in three variants. Those changes were not tried again.
+
 ## Lessons from a wearable, 1 January 2027
 
 Rules that a real design had taught went into eight skills. Two customer requests tried the ones that matter most, each with the skill before and after the change, on the smaller model. An independent reviewer marked the answers without knowing which was which, and ran each proposed program through a model of their own.
