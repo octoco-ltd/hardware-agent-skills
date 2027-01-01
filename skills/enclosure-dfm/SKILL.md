@@ -27,7 +27,8 @@ Write a traveller with one row per operation. Include the incoming state, part a
 
 1. Rehearse the path for the hand, driver, cable, plug and moving clip. Compare the narrowest access with the full tool envelope including approach angle. Lay in anything that will later be trapped. Check for pinched wires before tightening. [Access]
 2. Challenge a reversed build. Make interchangeable parts symmetric where possible or key the wrong orientation out. Prefer visible, reachable seating and a common assembly direction where feasible. Verify screw engagement and torque from joint-specific instructions. [DFA] [Access]
-3. Put programming, electrical checks and visible seal inspection before irreversible closure when later access is lost. Repeat externally observable functions after closure. Walk the repair sequence backward and list sacrificial parts, resealing and retest needs. [DFA]
+3. Walk through the finished traveller as if building from it, with nothing but what the step before left on the table. Ask at each step what holds the part, what is still wet or loose, and whether the step can be undone. For a first print, also print dummies of the board and the cell, so that the whole assembly is tried before the electronics exist.
+4. Put programming, electrical checks and visible seal inspection before irreversible closure when later access is lost. Repeat externally observable functions after closure. Walk the repair sequence backward and list sacrificial parts, resealing and retest needs. [DFA]
 
 Return a ranked issue log with feature, evidence, consequence, feasible edit, owner and a measurable first-article check. Distinguish tool blockers, line blockers and opportunities. Name the sign-off owner at each hold point. Plan a dry build and recheck affected functions after changes. Only record actual access, timing and failure counts once observed.
 

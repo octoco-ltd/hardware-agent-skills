@@ -38,6 +38,7 @@ Ship test programs that hang, crash at the start, crash an hour after confirming
 
 - Settings have a version, a length, a checksum and a safe default for each field. Write related fields as one record.
 - After a rollback the old program must still read them. Migrate only after confirmation.
+- Messages between two programs that are updated apart, such as a device and its app, need the same care. Add fields at the end only, never change what a number means, and let each reader accept shorter (older) and longer (newer) messages. A new mode or error number still breaks a reader that doesn't know it, so update the reader first.
 - Calibration, serial number and keys live where neither a factory reset nor a new map erases them.
 - Compute flash life from the real write rate and this chip's endurance.
 - Say what happens when a table is full (pairings, networks, logs), and test one more than fits.

@@ -22,3 +22,12 @@ These answers are whole projects of 3,200 to 5,400 words with code, so they aren
 * **Energy.** The floor in six lines with page numbers. The marker's own sums agree for every spreading factor.
 * **Before the order.** 24 items and a bench table with limits.
 * **Partly.** No free flash stated, and the skill now asks for it. The radio's 120 s limit has no exception for a confirmed alarm, which can take longer. The skill now asks for limits above the slowest correct answer.
+
+## 3
+
+**Smaller model, three wordings of the new rule, one run each. 6, 5 and 7 of 8 points. Last, fourth and first of five answers.**
+
+* **First wording, last place.** It asked for one measured rule "instead of a list of cases". The answer dropped the old program's immediate stop for a sensor that stops answering. With the sensor unreadable for 1.0 s of every 1.5 s, the lamp burned the full three minutes, which the original didn't.
+* **Second wording, fourth.** The rule now stood beside the direct stops. The code still lost a tap during the start beep, and the answer called that unavoidable.
+* **Third wording, first.** "Leave no moment in which the product is on and the program can't hear a stop" comes before the rule. The answer lights the lamp after the beep, adds up blind time, and is the only one with both halves of the lifting cover.
+* **Its faults.** If the beeper disturbs the pad, its lamp never lights, and it doesn't say so. A finger on the pad at power-up starts the lamp.

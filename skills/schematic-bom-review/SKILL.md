@@ -40,7 +40,8 @@ python3 -B scripts/check_population.py board.kicad_pcb machine.csv placement.csv
 1. Use the package drawing's stated view. Map each physical pin and exposed pad to symbol pin, function and net. Check polarity, straps, enables, unused pins, pad connection and connector mating view. Example — [TMP116] §5 gives the bus pins, while §§9–10.1 specify pad treatment. TI recommends leaving the TMP116 pad unsoldered for best accuracy, especially without system calibration. If soldered, ground it or leave it floating.
 2. Compare steady and transient pin conditions with the relevant operating and stress limits. Use worst supply and temperature corners and check simultaneous loads. Compare guaranteed drive against receive thresholds at load. Check reset, timing and any unpowered inputs against device-specific rules. Log differences between application recommendations and mandatory limits. [Guide]
 3. Trace each required external path to a fitted part. Check open-drain pull-ups on the entire net, address collisions and bypass paths. Flag contradictory guidance. For example, [TMP116] §8.1.1.1 mentions grounding ALERT, but §5 explicitly requires a pull-up when the signal is used. Check the intended function and flag any unresolved conflict to the manufacturer. Recompute settings from the applicable circuit equations with component tolerance. Verify effective values and ratings from exact part curves when bias, temperature or pulses matter. Inspect placement separately. [TMP116] §§5, 7–10 and [Guide] §§4–9.
-4. Run the CAD electrical rules check when available and explain waivers. Compare the exported connectivity and assembly files with the reviewed revision. Recheck a suspected fault against other sheets and variants before escalating. [CAD]
+4. For a board with parts on both faces, note how many times each sensitive part may be reflowed, and how long it may wait between the passes. This can decide which face goes last, or rule the build out. Example: a board that carries a NORA-B1 may be reflowed once ([NORA] §7.3.3), so the module's face goes last. Put the order of the faces into the assembler's instructions and have it confirmed before paying. Read the maker's change notices too: the same order code can be delivered in two heights. [NoraPCN]
+5. Run the CAD electrical rules check when available and explain waivers. Compare the exported connectivity and assembly files with the reviewed revision. Recheck a suspected fault against other sheets and variants before escalating. [CAD]
 
 Report **blockers, open checks, improvements** in that order. Each finding needs refdes and net, observed evidence, cited requirement, arithmetic or failure mode, smallest fix and retest. End with coverage, inaccessible checks and first-board measurements. Keep a supplied example part's limits local to that part. [TMP116] and [TMP117] illustrate why a BOM substitution needs a fresh check.
 
@@ -53,11 +54,15 @@ For part data, connect [SheetsData](https://sheetsdata.com) as an HTTP MCP serve
 - [Board] KiCad PCB Editor 10.0, footprint attributes and component placement files.
 - [CAD] KiCad Schematic Editor, symbol attributes, bill of materials, netlist export and electrical rules check.
 - [Guide] TI SZZA036C, §§3–5 and 7–9, reading logic specifications, test conditions and compatibility.
+- [NORA] u-blox NORA-B1 system integration manual UBX-20027617 R10, §7.3.1 and §7.3.3. Example part.
+- [NoraPCN] u-blox product change notification UBXDOC-465451970-4700. Example part.
 - [TMP116] TI SBOS740A, pp. 3–5, §§7–10, package option addendum.
 - [TMP117] TI SNOSD82D, pp. 4–6, §§7, 9–10 and package option addendum.
 
 [Board]: https://docs.kicad.org/10.0/en/pcbnew/pcbnew.pdf
 [CAD]: https://docs.kicad.org/9.0/en/eeschema/eeschema.html
 [Guide]: https://www.ti.com/lit/an/szza036c/szza036c.pdf
+[NORA]: https://content.u-blox.com/sites/default/files/NORA-B1_SIM_UBX-20027617.pdf
+[NoraPCN]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8658/PCN_UBXDOC-465451970-4700.pdf
 [TMP116]: https://www.ti.com/lit/ds/symlink/tmp116.pdf
 [TMP117]: https://www.ti.com/lit/ds/symlink/tmp117.pdf

@@ -22,3 +22,11 @@ These answers are whole projects of 3,200 to 5,400 words with code, so they aren
 * **Radio.** A state machine with a limit for every wait. The confirmed alarm gets 10 minutes, better than the other answer.
 * **Watchdog.** "No option freezes it in Stop." 18.7 to 40 s against a poll of 1 s.
 * **Partly.** The table shows what each task becomes, not deadlines and step lengths. It says the firmware can't be updated in the field, not how much flash is free.
+
+## 3
+
+**Smaller model with the skill as it was before this case, two runs. 4 of 8 points each, one partly. Second and third of five answers.**
+
+* **Both** found the failure during the start beep and the count that one good read sets back. Neither saw the cover that lifts now and then, and neither had a general rule.
+* **Their code is good.** One lights the lamp only after the beep, so no tap is lost while it burns. The other does too, and is the only one that doesn't start on a single wrong reading.
+* **Left over in both.** A touch chip that keeps answering "free", which both say.

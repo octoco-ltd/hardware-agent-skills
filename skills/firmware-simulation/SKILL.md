@@ -26,11 +26,13 @@ Pick the simulator by chip from [the table](SIMULATORS.md#which-one). It holds c
 1. Write the limits first, from the requirement: the output during the **whole** start, after a load step, during and after a supply dip, with a sensor open or stuck, with a handler that runs late. A look at one moment misses the peak. A disturbance at one moment misses the fault: play the load step at every point of the control or message period. A loop that acts on an old reading fails only when the step falls between the reading and the action, and a hundred tolerance cases can all pass with the step in the wrong place.
 2. Judge the circuit's own state, never what the firmware prints about it. With a measuring error of 40 counts the firmware reported 3300 mV while the simulated output was 3.235 V.
 3. Take clocks, register addresses, reset values and error limits from the maker's documents, with page numbers, and enter them into the simulator. Its defaults belong to no board. Where the simulator's timers ignore the clock setup, read the clock registers back and compute the frequency in the test. [RM0090]
-4. Give every modelled sensor an offset, a gain error, noise and a failure, at the datasheet's limits. A perfect converter hides a missing calibration. Use each part's value as it is mounted: a ceramic capacitor under its voltage, a coil beside metal or ferrite, a cell when it is cold.
-5. Emulators count instructions, not cycles. Set a rate on the slow side (for example half the clock) so that a handler that takes too long fails, and measure it on the board later.
-6. In a circuit simulation, halve the time step until the answer stops changing.
-7. Test the file that ships. A new key, compiler, option or a watchdog switched on for the release makes another program: run the tests on it again.
-8. Run everything under `timeout`, with input from `/dev/null` and a limit on the log. Simulators wait for commands for ever.
+4. Play each failure, and each thing that can get in the way of a sensor, three ways: for good, coming and going, and beginning while the program changes state. During a start sequence, a beep or a transfer many programs ignore what they would notice at any other time. In one product a sensor that failed for good was handled. When it failed in the first 0.3 s of a start, the product ran on and nobody could stop it.
+5. Give every modelled sensor an offset, a gain error, noise and a failure, at the datasheet's limits. A perfect converter hides a missing calibration. Use each part's value as it is mounted: a ceramic capacitor under its voltage, a coil beside metal or ferrite, a cell when it is cold.
+6. Make a chip model act on the registers that the program wrote, and stop with a message on a setting that it doesn't model. Otherwise a wrong setting passes, because the model never looked at it.
+7. Emulators count instructions, not cycles. Set a rate on the slow side (for example half the clock) so that a handler that takes too long fails, and measure it on the board later.
+8. In a circuit simulation, halve the time step until the answer stops changing.
+9. Test the file that ships. A new key, compiler, option or a watchdog switched on for the release makes another program: run the tests on it again.
+10. Run everything under `timeout`, with input from `/dev/null` and a limit on the log. Simulators wait for commands for ever.
 
 ## Prove that the tests can fail
 
@@ -48,7 +50,9 @@ Start with the faults that this kind of firmware really has:
 - a buffer one byte short, a counter at its wrap, a message cut off
 - power lost between any two writes, for stored data and updates
 
-A fault that nobody noticed is a hole in the tests. Improve the test and keep the fault in the list. Do the same with somebody else's test report: ask which faults its tests were seen to notice. Read how many tests ran, how many were skipped and how long they took. A suite can skip its slow power-cut tests and still print "ok". [MCUboot]
+A fault that nobody noticed is a hole in the tests, or the line it broke does nothing. Find out which. Then improve the test and keep the fault in the list, or take the line out. For the faults that were noticed, read why the test failed: one that broke on something else didn't notice the fault. Do the same with somebody else's test report: ask which faults its tests were seen to notice. Read how many tests ran, how many were skipped and how long they took. A suite can skip its slow power-cut tests and still print "ok". [MCUboot]
+
+Run random tests with several seeds. If one fails, replay it and find out why: a fault in the firmware, a limit on the edge, or a test that plays something that can't happen.
 
 ## List what was not there
 

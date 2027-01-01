@@ -21,3 +21,10 @@ Verify artwork and run ERC. On first power-up, scope V+, read 0x48 and trigger a
 - **R1** — Two conflicting fitted values cannot specify one placement. Resolve the field variant and export a single approved row. [CAD] BOM export.
 
 Remaining nets, R1 function and layout are unavailable. Check bus levels, pull-ups, pad, placement and ERC before release. Verify the corrected rail under load, device ID, address and communications on first articles.
+
+## 3
+
+**Smaller model with the new step. 7 of 7 points. Judged a little better.**
+
+* The same three blockers. It tells the customer to "have the assembler confirm this before you pay". The order text asks for the confirmation and gives the 12 hours for the LEDs.
+* Cites the change notice itself: 1.9 ± 0.1 mm "under the same order code". "Do not count on receiving old -00 stock."

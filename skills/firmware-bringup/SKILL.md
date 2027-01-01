@@ -41,6 +41,7 @@ A document that you only read through SheetsData gets `"read"` instead of `"pdf"
 - Write reset value plus your change. Reserved bits keep the value that the manual gives, which is not always zero.
 - Status flags that clear by writing 0 or 1: write one whole constant. Reading, changing and writing back loses a flag that the hardware sets in between. [RM0440] If the register also holds settings, write those as they are, and every other flag at the value that doesn't clear it.
 - A fault register can hold an old fault until it is read, and several bits together can be one code. Read as the datasheet says, decide from one copy, and never merge two reads. On one charger the second read shows the present state, and `01` and `10` merged would name a third fault. [BQ25895]
+- Where a register has one bit for each channel, mask off the channels that aren't used. An input that is tied to ground or left open can report a touch, noise or a failed calibration for ever, and the program then waits for it or takes the chip for broken.
 - Never carry a constant to another family because the peripheral has the same name.
 
 Compare every pin in the program with the board's netlist and with the maker's pin table: signal, pin, function, active level. Make that a small test that reads all three files if the board can still change.

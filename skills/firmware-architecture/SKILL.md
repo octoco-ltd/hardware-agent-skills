@@ -46,12 +46,17 @@ Write down the runner-up and what would have to change for it to win. The same g
 
 - Feed the watchdog from one place, only after every activity has reported since the last time, and after the job itself moved on (samples arrived, a frame went out). [Watchdog] A feed from a timer interrupt proves only that the timer runs. An activity that waits for the outside world says so directly before the wait and takes it back directly after. [Watchdog]
 - Find out whether it runs on in sleep, in the bootloader and while a debugger halts the core. Some can't be stopped once started. Sleep longer than its period needs a plan and has a cost in charge.
+- A promise such as "a person can always stop it" starts with the order of events: leave no moment in which the product is on and the program can't hear a stop. If it ignores the stop control during a beep, switch on after the start beep and off before the stop beep.
+- Then the promise needs one measured rule **beside** the direct stops. Keep those: a sensor that is known to be dead stops the product at once. The rule catches the rest. Add up the time in which a whole stop gesture could not have come through, whatever the reason: sensor failed, noisy, covered, or ignored during a beep. Take some off the sum while a stop would get through, and go to the safe state at a limit. Timers for single cases miss faults that come and go, and so does a rule that one good moment sets back to zero.
+- Measure such a promise by trying. For each fault, count how many of 100 stop attempts work and how long it runs on when they don't. Put the program from before the change through the same faults: none may end worse.
+- Time missing readings in milliseconds, not in passes of the loop. A loop that runs faster than the sensor sees one gap several times.
+- Before a state waits for an event, check that whatever sends it was really started.
 - Every wait has a time limit and an answer for when it ends. Make the limit longer than the slowest correct answer, with retries and enforced pauses. One missed sample or a slow network isn't a fault, and a limit that is too short resets a healthy part just when it is needed.
 - Keep a record that survives the reset: cause, build, program counter, which activity was late.
 
 ## 6. Before the board is ordered
 
-These can't be fixed in code: clocks and crystals, wake-up pins, pins shared with boot straps, a reset or supply switch for each part that can hang, safe levels while the processor is in reset, room for the next program, test and debug pads, a place to measure current. [The list](APPLICATIONS.md#before-the-board-order).
+These can't be fixed in code: clocks and crystals, wake-up pins, pins shared with boot straps, a pin that tells the program which board revision it runs on, a reset or supply switch for each part that can hang, safe levels while the processor is in reset, room for the next program, test and debug pads, a place to measure current. [The list](APPLICATIONS.md#before-the-board-order).
 
 Check **both ends** of each interface on the pins it will really use. Everyone checks the fastest clock, few the slowest: an SD card starts at 400 kHz or less, and the fast SPI pins of an nRF54LM20A can't go below 1.016 MHz (128 MHz divided by 126 at most). [nRF54LM20A] The same with the smallest and the largest DMA transfer, and the voltage of those pins.
 

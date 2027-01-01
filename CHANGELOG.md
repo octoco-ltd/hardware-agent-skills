@@ -4,6 +4,10 @@
 
 ### Added
 
+- Lessons from a wearable that was designed with these skills. Firmware: failures that come and go or begin during a start, one measured rule behind "a person can always stop it", missing readings bridged by time, unused inputs masked, messages that grow only at the end, a pin that names the board revision. Boards: which face is soldered last, and change notices. Cases: glue in the stack, moving whole prints by their tolerance, keys that are pressed or tilted, a walk through the assembly card.
+
+- Two traps in KiCad's Python interface that make a check pass in silence, with tests that notice when they change.
+
 - Firmware updates: lock nothing while the program still changes, test that a development build sets no lock, and keep one unit that a cable always reaches.
 
 - Six firmware skills: architecture, bring-up, low power, power control, updates and simulation. They hold decisions, traps with sources, and the points at which a person decides.
