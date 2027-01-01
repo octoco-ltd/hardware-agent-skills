@@ -7,6 +7,8 @@ description: "Write or review firmware that switches power: motor drives, buck, 
 
 Assume that the processor is empty, in reset, halted by a debugger, stuck in a loop, or being updated. In each of these states the hardware must hold the load safe by itself. Only then write the control loop.
 
+Spend the effort in this order: one hardware layer for what can injure somebody or start a fire, one simple rule in firmware beside it, and a restart for everything else. A second firmware rule that guards the first is a sign that the hardware layer is missing.
+
 ## 1. Define off, and who holds it
 
 - Decide what "safe" means for this load: every switch open, or the low sides closed. A spinning motor may need one answer for overcurrent and the other for overvoltage. [AN4277] A heater or charger is safe when it gets nothing.

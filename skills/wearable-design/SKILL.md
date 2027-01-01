@@ -7,6 +7,8 @@ description: "Develop industrial design options for handheld or wearable electro
 
 Write a short use sequence, from picking up the device through attachment, operation, removal and charging. Identify intended users, handedness, gloves, clothing range, posture, motion, visibility and wear duration. Mark each acceptance criterion as specified, proposed or unknown. Use population data relevant to the intended wearers. Use the NASA handbook for its method. Obtain garment dimensions from the target group. [Human]
 
+Ask for each requirement who wants it and what the wearer loses without it. Drop what nobody misses before refining the rest: every feature that is worn is also weight, thickness and something to explain. Worn hardware may need a restart now and then, so make that easy for the wearer and safe at any moment.
+
 Separate safe release and required retention from recommended grip geometry and preferred feel. Observe the pull directions users actually choose. A straight pull in a fixture can miss a one-handed peel from fabric or an angled lift that tips a charging base. Test the observed range and foreseeable misuse, including snagging, on a restrained mock-up first. Compare changing leverage with increasing retention force. Record slip, peak release effort and any new hazard. Rank feel only among options meeting the safety and use limits. [Human] [Moment]
 
 ## Check the radio in the worn configuration

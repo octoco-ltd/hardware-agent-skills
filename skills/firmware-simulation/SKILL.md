@@ -9,6 +9,8 @@ A simulator runs firmware against somebody's model of the chip. The model can be
 
 So a result needs three things beside "passed": the layer it came from, the faults that the tests noticed, and what the simulator did not have.
 
+**Keep it small.** Before a test or a study, name the decision that it can change. Cover what can hurt somebody, destroy the product or leave it dead. For a fault that a restart cures, test once that it restarts. Stop when new corners and faults find nothing new, or when only a real board can tell. If most of the findings sit in the protective code, cut that code instead of testing it more. The simplify-first skill has the whole method.
+
 ## Choose the layers
 
 Start with the cheapest that can show the fault you worry about. Most products need the first two. Add the third when the firmware controls or measures a circuit.
@@ -23,10 +25,10 @@ Pick the simulator by chip from [the table](SIMULATORS.md#which-one). It holds c
 
 ## Build the test around what must be true
 
-1. Write the limits first, from the requirement: the output during the **whole** start, after a load step, during and after a supply dip, with a sensor open or stuck, with a handler that runs late. A look at one moment misses the peak. A disturbance at one moment misses the fault: play the load step at every point of the control or message period. A loop that acts on an old reading fails only when the step falls between the reading and the action, and a hundred tolerance cases can all pass with the step in the wrong place.
+1. Write the limits first, from the requirement: the output during the **whole** start, after a load step, during and after a supply dip, with a sensor open or stuck, with a handler that runs late. A look at one moment misses the peak. Don't play the disturbance always at the same moment: a loop that acts on an old reading fails only when the load step falls between the reading and the action. Ten moments spread over the control or message period show it, where a hundred tolerance corners with the step in one place don't.
 2. Judge the circuit's own state, never what the firmware prints about it. With a measuring error of 40 counts the firmware reported 3300 mV while the simulated output was 3.235 V.
 3. Take clocks, register addresses, reset values and error limits from the maker's documents, with page numbers, and enter them into the simulator. Its defaults belong to no board. Where the simulator's timers ignore the clock setup, read the clock registers back and compute the frequency in the test. [RM0090]
-4. Play each failure, and each thing that can get in the way of a sensor, three ways: for good, coming and going, and beginning while the program changes state. During a start sequence, a beep or a transfer many programs ignore what they would notice at any other time. In one product a sensor that failed for good was handled. When it failed in the first 0.3 s of a start, the product ran on and nobody could stop it.
+4. Play the failures that can do harm also while the program starts, and coming and going. Many programs ignore during a start or a beep what they would notice at any other time. In one product a sensor that failed for good was handled. When it failed in the first 0.3 s of a start, the product ran on and nobody could stop it.
 5. Give every modelled sensor an offset, a gain error, noise and a failure, at the datasheet's limits. A perfect converter hides a missing calibration. Use each part's value as it is mounted: a ceramic capacitor under its voltage, a coil beside metal or ferrite, a cell when it is cold.
 6. Make a chip model act on the registers that the program wrote, and stop with a message on a setting that it doesn't model. Otherwise a wrong setting passes, because the model never looked at it.
 7. Emulators count instructions, not cycles. Set a rate on the slow side (for example half the clock) so that a handler that takes too long fails, and measure it on the board later.
@@ -36,7 +38,7 @@ Pick the simulator by chip from [the table](SIMULATORS.md#which-one). It holds c
 
 ## Prove that the tests can fail
 
-Break the firmware on purpose, one fault at a time, and see a test fail for each. [The script](scripts/faults.py) does it in a copy of the project from a list you write:
+Break the firmware on purpose, one fault at a time, and see a test fail for each. A dozen well chosen ones tell most. [The script](scripts/faults.py) does it in a copy of the project from a list you write:
 
 `python3 scripts/faults.py faults.json`
 
