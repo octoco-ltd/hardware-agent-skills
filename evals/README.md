@@ -54,6 +54,19 @@ Two additional [prompts](prompts/pcb-routing) tested the [routing skill](../skil
 
 **Expected and observed.** The [baseline](baseline/pcb-routing.md#3) wrote its own finite-element script and found 78 mV. The [assisted run](with/pcb-routing.md#3) followed [COPPER.md](../skills/pcb-routing/COPPER.md), cloned and built the solver in 3.5 seconds and found 83 mV. An independent reviewer, who saw both answers without knowing which was which, passed both on the core of the question ([expected outcome](expected/pcb-routing.md#3)), so there is no difference in the pass rate. They preferred the assisted one: it names the single track that was asked for, and it alone reports that a 4 A fuse and a 5 A diode carry 6 A and that the diode's datasheet allows twice the drop in the question. It didn't say how much the model of the soldered pins and pads moves the total, which the baseline did. Neither noticed that the board's own fields promise 1.5 A for the fan and 2 A for the 5 V output. The page now asks for both.
 
+### Direct and alternating current on real boards, 2 January 2027
+
+**Question.** Do [COPPER.md](../skills/pcb-routing/COPPER.md) and [LOOPS.md](../skills/pcb-routing/LOOPS.md) help on boards that somebody else designed? Twenty-four requests, such as: does this pin of a processor get at least 3.288 V, which of two versions has the smaller input loop, how high is the peak between these capacitors, which change helps most. Thirteen of them are sound boards or can't be answered, because a value is missing or the board is too large for the frequency.
+
+**Method.** The requests, their answers and tolerances and the scoring rule were fixed before any run. The first twelve turned out easy, so a second twelve were made to be hard by somebody who had seen no result. Each set went once to an agent without the skill and once to one with it: the same model and effort, and the same engineering tools for both. Somebody who didn't know which was which scored all answers.
+
+| | Without the skill | With it |
+|---|---|---|
+| First set, right of 12 | 12, in 55 minutes | 12, in 3 minutes |
+| Second set, right of 12 | 11, in 73 minutes | 12, in 40 minutes |
+
+**What it shows.** An agent without the skill writes its own finite-element script and is right nearly as often. The skill makes it faster, not much more often right. The one wrong answer gave a peak in ohms as a fact where two capacitor values that decide it weren't given. With the skill the agent said that they were missing. Two sweeps over frequency on a large board took 12 and 13 of the 40 minutes. It is one run for each set, on a machine that did other work as well, so take the minutes as rough.
+
 ### Reversible receptacle geometry
 
 **Question.** Both data nets have 9 mm of track and two through vias. Can we sign off either plug orientation from these totals?

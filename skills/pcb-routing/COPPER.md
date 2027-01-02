@@ -45,18 +45,20 @@ Read `answer.json` instead of the text when a script needs the numbers. Give the
 
 ## Read the answer
 
-Start at `why`. The `net`, `pin`, `track`, `via` and `area` lines before it hold every voltage and current, for when you need one.
+First read `means`: your question in the solver's words, which net gives the current and which takes it. Compare every line with the schematic (`--all` or `--check` shows all of them). `Odd` marks what is probably a slip, such as milliamps written as amps. Then start at `why`. The `net`, `pin`, `track`, `via` and `area` lines before it hold every voltage and current, for when you need one.
 
 - `why` gives the voltage between the two pins and how much of the supply the copper takes. Compare that voltage with the load's **minimum operating** voltage, less ripple and the supply's tolerance.
 - `lost` adds it up for each net. `takes` names the track, via, leg, pad or area that loses it, largest first, in every net on the way there and back. A track runs from pad to pad and can be several segments in the file: widen all of them. `amps 3 to 5.9` means that another track joins or leaves on its way.
 - `change` gives what is left after one change, solved again for the whole circuit. It widens one track of `takes` at a time, or makes all copper of one layer twice as thick, which is a choice for the fabricator. To widen a whole net, edit a copy and solve again. Pick by fabrication cost and room on the board. A second via is only proposed where it and its copper miss other tracks, pads and holes; whether a wider track has room isn't checked. Make the change on a copy, refill the zones, run the design rule check, then solve again.
-- `off by at most` is the calculation's own error. It leaves out what the first line, `given`, says was assumed: the temperature, the plating, the legs and the metal of the parts on their pads. It also leaves out what you typed and the fabricator's copper, which is usually the largest: 30 µm where the board file says 35 µm loses about a sixth more. Take the thinnest finished copper from the shop as the thickness in the stackup. Run it once more with `pads even` and once with `copper legs 100`, which bound how soldered pads and pins conduct, and report the range rather than the last digit.
+- `off by at most` is the calculation's own error. It leaves out what the line `given` says was assumed: the temperature, the plating, the legs and the metal of the parts on their pads. It also leaves out what you typed and the fabricator's copper, which is usually the largest: 30 µm where the board file says 35 µm loses about a sixth more. Take the thinnest finished copper from the shop as the thickness in the stackup. Run it once more with `pads even` and once with `copper legs 100`, which bound how soldered pads and pins conduct, and report the range rather than the last digit.
 - `part` gives the current through each fuse, diode, coil and switch. Compare every one with that part's rating, and with the value field and silkscreen of every connector and fuse on the way, hidden fields too (such as `4A slow` or `FAN 1.5 A`). Report each one that carries more than that before you report the voltages.
 - `share` shows how unevenly the pins of a connector or transistor carry a current. Compare the largest with the rating of one pin.
 - A `note` is something that it left out or read differently. Resolve each one before you rely on the result.
 - `A/mm2` locates crowding. It is no temperature: heat spreads through the board. Check temperature separately with the [thermal review](../pcb-thermal-review/SKILL.md).
 
-It exits 1 with the reason when it can't answer, such as a current with no way back. Treat that as an open check, never as a pass.
+It exits 1 with the reason when it can't answer, such as a current with no way back. `can't tell` means that the file holds copper of your nets that it can't use, such as a zone without a fill: repair that and run it again. `--anyway` gives the number all the same. Use it only when you know why the copper is missing, and say so beside the result. Treat each of these as an open check, never as a pass.
+
+Keep the line `by` with the result: it names the solver's source, the board and the question. When it says `changed since it passed the exam`, somebody altered the solver: run `exam/run` in its folder before you rely on it.
 
 ## Scope
 

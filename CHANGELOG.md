@@ -4,6 +4,8 @@
 
 ### Added
 
+- A calculation of what a current loop takes to drive: resistance and inductance over frequency, the impedance that a chip sees at its supply pins against what its load step allows, what each capacitor and via brings, and where the return current flows.
+
 - Simplify first: five steps against over-engineering (question the requirement, delete, simplify, speed up, automate), a table of how much protection a fault deserves, and when to stop simulating. Six related skills carry a line of it, and the architecture and simulation skills ask for fewer cases.
 
 - Lessons from a wearable that was designed with these skills. Firmware: failures that come and go or begin during a start, one measured rule behind "a person can always stop it", missing readings bridged by time, unused inputs masked, messages that grow only at the end, a pin that names the board revision. Boards: which face is soldered last, and change notices. Cases: glue in the stack, moving whole prints by their tolerance, keys that are pressed or tilted, a walk through the assembly card.
